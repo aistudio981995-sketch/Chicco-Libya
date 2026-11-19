@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicco Libya | Website concept</title>
+<meta name="description" content="Concept homepage for Chicco in Libya: genuine baby products, WhatsApp ordering and branches in Tripoli and Benghazi.">
+<!-- Concept for discussion: keep out of search engines until the distributor approves and brand permission is confirmed. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#0B4F9C;      /* main blue: replace with the official value from the brand guidelines */
+    --brand-dark:#083A73;
+    --brand-tint:#E8F0FA;
+    --accent:#C8392B;     /* warm red for highlights */
+    --accent-tint:#FBE9E6;
+    --wa:#1A7F4B;         /* WhatsApp green, darkened for contrast */
+    --wa-tint:#E3F3EA;
+    --ink:#1C2333;
+    --muted:#566074;
+    --line:#E6E1D8;
+    --ground:#FBF9F5;
+    --white:#FFFFFF;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--ground);line-height:1.65;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:var(--brand)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.2;margin:0}
+  h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:8px}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 28px}
+  .section{padding:72px 0}
+  .white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:24px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:#13633A}
+  .btn-ghost{background:#fff;color:var(--wa);border-color:var(--wa)}
+  .btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+  .pill{display:inline-block;font-size:14px;font-weight:700;padding:4px 14px;border-radius:16px}
+  .ph{background:var(--brand-tint);color:#3B5B85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;text-align:center;padding:16px}
+  .todo{background:#FFF4D6;color:#6B4A00;border-radius:6px;padding:0 6px;font-weight:700;white-space:nowrap}
+  .grid{display:flex;flex-wrap:wrap;gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* Top bars */
+  .concept{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+  .utility{background:var(--brand);color:#fff;font-size:14px}
+  .utility .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:8px 24px}
+  .utility span{display:inline-flex;align-items:center;gap:6px}
+
+  /* Header */
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 24px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-slot{border:2px dashed #9DB6D6;border-radius:12px;padding:6px 14px;color:var(--brand);font-weight:800;font-size:24px;line-height:1.1}
+  .logo-slot small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+  .logo-country{font-weight:800;color:var(--accent);font-size:16px;letter-spacing:2px}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+  nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
+  nav a:hover{color:var(--brand)}
+  .head-actions{display:flex;gap:10px;align-items:center}
+
+  /* Hero */
+  .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:64px 24px}
+  .hero-text{flex:1 1 460px;min-width:0}
+  .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;margin:14px 0 18px}
+  .hero p{font-size:19px;color:var(--muted);max-width:540px;margin:0 0 30px}
+  .hero-img{flex:1 1 420px;min-width:0;height:440px;border-radius:28px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+
+  /* Trust */
+  .trust{display:flex;flex-wrap:wrap;gap:20px;padding:24px}
+  .trust div{flex:1 1 230px;display:flex;gap:14px;align-items:center}
+  .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .trust b{display:block;font-size:16px}
+  .trust small{color:var(--muted);font-size:14px}
+
+  /* Categories */
+  .cat{flex:1 1 160px;min-height:150px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;text-align:center}
+  .cat:hover{border-color:#9DB6D6}
+  .cat .ic{width:64px;height:64px;border-radius:50%;background:var(--brand-tint);color:var(--brand)}
+
+  /* Products */
+  .prod{flex:1 1 250px;min-width:0;background:var(--ground);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .prod .ph{height:220px;position:relative}
+  .prod .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--brand);font-size:13px;font-weight:700;padding:2px 12px;border-radius:12px}
+  .prod-body{padding:20px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+  .prod-body h3{font-size:20px}
+  .prod-body p{margin:0;color:var(--muted);font-size:15px;flex-grow:1}
+  .price{font-size:22px;font-weight:800;margin:8px 0 12px}
+
+  /* Finder */
+  .finder{background:var(--brand);color:#fff;border-radius:28px;padding:48px 40px}
+  .finder h2{color:#fff}
+  .finder .lead{color:#D6E3F3}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .chip{min-height:48px;padding:0 22px;border-radius:24px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;background:transparent;color:#fff;border:2px solid #8FB0D6}
+  .chip[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+  .recs{display:flex;flex-wrap:wrap;gap:14px}
+  .rec{flex:1 1 220px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:12px;font-weight:700}
+  .rec span{width:34px;height:34px;border-radius:50%;background:var(--accent-tint);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+  /* Guides */
+  .guide{flex:1 1 340px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:10px}
+  .guide ul{margin:0 0 8px;padding-left:20px;color:var(--muted)}
+  .guide li{margin-bottom:4px}
+
+  /* Assistant */
+  .assist{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+  .assist-text{flex:1 1 420px;min-width:0}
+  .assist-text ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+  .assist-text li{display:flex;gap:10px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .phone{flex:0 1 380px;min-width:0;margin:0 auto;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .phone-top{background:var(--wa);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--brand);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .chat{background:#EFEAE2;padding:20px 16px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:16px}
+  .me{align-self:flex-end;background:#D9F2E1;border-bottom-right-radius:4px}
+  .bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+  .caption{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+
+  /* Libya essentials */
+  .ess{flex:1 1 260px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:10px}
+  .ess h3{font-size:19px}
+  .ess p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Branches */
+  .branch{flex:1 1 250px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+  .branch .ph{height:120px;flex-direction:row}
+  .branch-body{padding:20px;display:flex;flex-direction:column;gap:4px;flex-grow:1}
+  .city{font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+  .branch-body h3{font-size:20px}
+  .branch-body p{margin:0 0 14px;color:var(--muted);font-size:14px;flex-grow:1}
+  .branch-btns{display:flex;gap:10px}
+  .branch-btns .btn{flex:1;min-height:44px;padding:0 12px;font-size:14px}
+
+  /* Join */
+  .join{background:var(--wa-tint);border-radius:28px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .join h2{font-size:30px}
+  .join p{margin:0;color:var(--muted)}
+
+  footer{background:var(--ink);color:#D5DAE4;font-size:15px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding:48px 24px}
+  .foot div{flex:1 1 200px}
+  .foot b{color:#fff;display:block;margin-bottom:10px}
+  .foot a{color:#D5DAE4;display:block;margin-bottom:6px;text-decoration:none}
+  .foot a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #33405A;text-align:center;padding:16px;font-size:13px}
+
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+  #toast.show{opacity:1}
+
+  @media (max-width:700px){
+    header{position:static}
+    .section{padding:56px 0}
+    .finder,.join{padding:32px 22px}
+    .hero{padding:40px 24px}
+    .hero-img{height:300px}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept">Website concept for discussion. This is not an official Chicco website.</div>
+
+<div class="utility" role="note">
+  <div class="wrap">
+    <span>Genuine Chicco from the official distributor</span>
+    <span>Order on WhatsApp, pick up in store</span>
+    <span>4 branches in Tripoli &amp; Benghazi</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Chicco Libya home">
+      <span class="logo-slot">Chicco<small>Official logo goes here</small></span>
+      <span class="logo-country">LIBYA</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#finder">Shop by age</a></li>
+        <li><a href="#guides">Buying guides</a></li>
+        <li><a href="#support">Warranty &amp; support</a></li>
+        <li><a href="#branches">Branches</a></li>
+      </ul>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-line" href="#" lang="ar" data-soon="The Arabic version will be added after the meeting." style="min-height:44px;padding:0 16px">العربية</a>
+      <a class="btn btn-wa" href="#" data-wa="Hello Chicco Libya, I have a question." style="min-height:44px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="wrap hero">
+  <div class="hero-text">
+    <span class="pill" style="background:var(--accent-tint);color:#9A2A1F">Now in Libya</span>
+    <h1>Everything your little one needs, from a brand families have trusted since 1958</h1>
+    <p>Strollers, car seats, high chairs, feeding and toys. Browse online, ask us anything on WhatsApp, and collect from your nearest branch in Tripoli or Benghazi.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#shop">Shop the range</a>
+      <a class="btn btn-ghost" href="#" data-wa="Hello, I'd like help choosing a product for my baby.">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg>
+        Ask on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-img ph" role="img" aria-label="Placeholder for the main lifestyle photo">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+    <b>Main photo: parent and baby with a Chicco product</b>
+    <span>From the distributor's official image library</span>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Why buy from us" style="padding-bottom:64px">
+  <div class="card trust">
+    <div>
+      <span class="ic" style="background:var(--brand-tint);color:var(--brand)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span><b>100% genuine</b><small>Imported by the official distributor</small></span>
+    </div>
+    <div>
+      <span class="ic" style="background:var(--brand-tint);color:var(--brand)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+      <span><b>4 branches</b><small>Tripoli and Benghazi</small></span>
+    </div>
+    <div>
+      <span class="ic" style="background:var(--wa-tint);color:var(--wa)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg></span>
+      <span><b>WhatsApp ordering</b><small>Reserve a product in minutes</small></span>
+    </div>
+    <div>
+      <span class="ic" style="background:var(--accent-tint);color:var(--accent)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>
+      <span><b>Official warranty</b><small><span class="todo">Terms to confirm</span></small></span>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="wrap" style="padding-bottom:72px">
+  <h2>Shop by category</h2>
+  <p class="lead">The full Chicco range, available through our Libyan branches</p>
+  <div class="grid" id="cats"></div>
+</section>
+
+<section class="section white" aria-labelledby="best">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px">
+      <div>
+        <h2 id="best">Best sellers in Libya</h2>
+        <p class="lead" style="margin:0">Prices in Libyan dinars, updated by the distributor</p>
+      </div>
+      <a href="#shop" style="font-weight:700">View all products →</a>
+    </div>
+    <div class="grid" id="products"></div>
+  </div>
+</section>
+
+<section id="finder" class="wrap section">
+  <div class="finder">
+    <h2>What does your child need right now?</h2>
+    <p class="lead">Choose your child's age and we'll suggest where to start</p>
+    <div class="chips" role="group" aria-label="Child's age" id="chips"></div>
+    <div class="recs" id="recs" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="guides" class="wrap" style="padding-bottom:72px">
+  <h2>Buying guides</h2>
+  <p class="lead">Simple advice for Libyan families, from our in-store team</p>
+  <div class="grid">
+    <article class="card guide">
+      <span class="pill" style="background:var(--brand-tint);color:var(--brand);align-self:flex-start">Car seats</span>
+      <h3>Choosing the right car seat</h3>
+      <ul>
+        <li>Match the seat to your child's weight and height, not only their age</li>
+        <li>Rear-facing is safest for babies for as long as the seat allows</li>
+        <li>Check it fits your car: our branches can help you test the installation</li>
+        <li>Light colours and breathable fabric help in the Libyan summer heat</li>
+      </ul>
+      <a class="btn btn-line" href="#" data-wa="Hello, I need help choosing a car seat." style="align-self:flex-start">Ask our team</a>
+    </article>
+    <article class="card guide">
+      <span class="pill" style="background:var(--brand-tint);color:var(--brand);align-self:flex-start">Strollers</span>
+      <h3>Choosing the right stroller</h3>
+      <ul>
+        <li>Newborns need a stroller that lies flat or takes a carrycot</li>
+        <li>Large wheels handle uneven pavements more comfortably</li>
+        <li>A big sun canopy and ventilation matter in hot weather</li>
+        <li>Try the fold in store if you'll lift it into a car boot often</li>
+      </ul>
+      <a class="btn btn-line" href="#" data-wa="Hello, I need help choosing a stroller." style="align-self:flex-start">Ask our team</a>
+    </article>
+  </div>
+</section>
+
+<section id="assistant" class="section white">
+  <div class="wrap assist">
+    <div class="assist-text">
+      <span class="pill" style="background:var(--wa-tint);color:#145F38">Coming soon: AI assistant on WhatsApp</span>
+      <h2 style="margin-top:14px">Ask anything about your baby's products, at any hour</h2>
+      <p class="lead">The Chicco Libya assistant replies in Arabic or English within seconds. It suggests the right product for your child's age, tells you the price and which branch has it, and reserves it for you. When you need a person, it hands you straight to our team.</p>
+      <ul>
+        <li><span class="dot"></span>Available 24/7, even when branches are closed</li>
+        <li><span class="dot"></span>Answers only from official Chicco product information</li>
+        <li><span class="dot"></span>Every conversation becomes an order our sales team follows up</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="phone-top">
+          <span class="avatar">Chicco</span>
+          <span><b style="display:block">Chicco Libya Assistant</b><small style="color:#D5EEDF">online</small></span>
+        </div>
+        <div class="chat">
+          <div class="msg me">Hi, my son is 9 months old. Which car seat suits him?</div>
+          <div class="msg bot">Hello! At 9 months we recommend a rear-facing seat for infants and toddlers. We have <span class="todo">[model]</span> for <span class="todo">[price]</span> LYD at our Ben Ashour branch. Shall I reserve one for you?</div>
+          <div class="msg me">Yes please. Do you have it in Benghazi too?</div>
+          <div class="msg bot">Yes, Venice Street has it as well. I've reserved one in your name, and the branch will message you to arrange pickup.</div>
+        </div>
+      </div>
+      <p class="caption">Example conversation</p>
+    </div>
+  </div>
+</section>
+
+<section id="support" class="wrap section">
+  <h2>Shopping with us in Libya</h2>
+  <p class="lead">Everything you need to know before you buy</p>
+  <div class="grid">
+    <div class="card ess">
+      <span class="ic" style="background:var(--brand-tint);color:var(--brand)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span>
+      <h3>Payment</h3>
+      <p>Pay in store when you collect. <span class="todo">Confirm: cash, card, bank transfer</span></p>
+    </div>
+    <div class="card ess">
+      <span class="ic" style="background:var(--brand-tint);color:var(--brand)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+      <h3>Pickup &amp; delivery</h3>
+      <p>Reserve on WhatsApp and collect from any branch. <span class="todo">Confirm: home delivery and cities</span></p>
+    </div>
+    <div class="card ess">
+      <span class="ic" style="background:var(--accent-tint);color:var(--accent)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <h3>Warranty &amp; registration</h3>
+      <p>Register your product by sending a photo of your receipt on WhatsApp. <span class="todo">Confirm warranty terms</span></p>
+    </div>
+    <div class="card ess">
+      <span class="ic" style="background:var(--accent-tint);color:var(--accent)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8.5 11l2 2 3.5-3.5"/></svg></span>
+      <h3>Is it genuine?</h3>
+      <p>Products bought outside the official distributor may not carry the warranty or meet safety standards. Check before you buy.</p>
+    </div>
+    <div class="card ess">
+      <span class="ic" style="background:var(--wa-tint);color:var(--wa)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></span>
+      <h3>Spare parts &amp; repairs</h3>
+      <p>Lost a part or need a repair? Message us with the product name and a photo. <span class="todo">Confirm service</span></p>
+    </div>
+    <div class="card ess">
+      <span class="ic" style="background:var(--wa-tint);color:var(--wa)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/><path d="M9 11h6"/></svg></span>
+      <h3>Complaints &amp; returns</h3>
+      <p>Every complaint gets a reference number and a reply. <span class="todo">Confirm returns policy</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="branches" class="section white">
+  <div class="wrap">
+    <h2>Visit your nearest branch</h2>
+    <p class="lead">Try the products in person and get advice from our team</p>
+    <div class="grid" id="branchList"></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="join">
+    <div>
+      <h2>Get offers on WhatsApp</h2>
+      <p>New arrivals, seasonal offers for Ramadan, Eid and back to school, and parenting tips. Once a week at most.</p>
+    </div>
+    <a class="btn btn-wa" href="#" data-wa="Hello, please add me to the Chicco Libya offers list.">Join the WhatsApp list</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div style="flex:1 1 300px">
+      <b style="font-size:22px">Chicco <span style="color:#F2A493;letter-spacing:2px;font-size:15px">LIBYA</span></b>
+      <p style="margin:0;max-width:360px">Official distributor of Chicco in Libya: <span class="todo">[company name]</span></p>
+    </div>
+    <div>
+      <b>Shop</b>
+      <a href="#shop">Categories</a>
+      <a href="#finder">Shop by age</a>
+      <a href="#guides">Buying guides</a>
+    </div>
+    <div>
+      <b>Support</b>
+      <a href="#support">Warranty &amp; registration</a>
+      <a href="#support">Spare parts</a>
+      <a href="#branches">Branches</a>
+    </div>
+    <div>
+      <b>Follow us</b>
+      <a href="#" data-soon="Social links will be added after the meeting.">Facebook</a>
+      <a href="#" data-soon="Social links will be added after the meeting.">Instagram</a>
+      <a href="#" data-soon="Social links will be added after the meeting.">TikTok</a>
+    </div>
+  </div>
+  <div class="foot-bottom">Website concept for discussion. Not an official Chicco website.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Set the distributor's WhatsApp number here (international format, no + or spaces), e.g. "2189XXXXXXXX".
+  var WHATSAPP_NUMBER = "";
+
+  var ICONS = {
+    stroller: '<path d="M3 6h3l2 8h10l2-6H8"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
+    carseat: '<path d="M7 3h6a2 2 0 0 1 2 2v7l3 3v4H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 9h4"/>',
+    travel: '<path d="M3 6h3l2 8h10l2-6H8"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M12 3v3"/>',
+    sleep: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+    highchair: '<path d="M8 3v18M16 3v18M8 10h8M6 14h12"/>',
+    feeding: '<path d="M10 2h4v3h-4z"/><path d="M8 7h8l-1 13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/><path d="M8 12h8"/>',
+    toys: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+    bath: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'
+  };
+  function svg(name, size){ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  var categories = [
+    ['Strollers','stroller'],['Car seats','carseat'],['Travel systems','travel'],['Sleep & cribs','sleep'],
+    ['High chairs','highchair'],['Feeding & soothing','feeding'],['Toys','toys'],['Bath & care','bath']
+  ];
+  document.getElementById('cats').innerHTML = categories.map(function(c){
+    return '<a class="card cat" href="#" data-wa="Hello, I\'d like to see your '+esc(c[0].toLowerCase())+'."><span class="ic">'+svg(c[1],30)+'</span>'+esc(c[0])+'</a>';
+  }).join('');
+
+  var products = [
+    ['Next2Me','Sleep','Bedside crib that attaches to your bed, so baby sleeps close and safe.'],
+    ['Polly Magic Relax','Feeding','High chair that reclines into a relaxer as your baby grows.'],
+    ['Bravo','Strollers','Versatile stroller with a one-hand fold.'],
+    ['Natural Feeling','Feeding','Baby bottles with a teat shaped to feel natural.']
+  ];
+  document.getElementById('products').innerHTML = products.map(function(p){
+    return '<article class="prod"><div class="ph"><span class="tag">'+esc(p[1])+'</span>'+
+      '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Product photo</div>'+
+      '<div class="prod-body"><h3>'+esc(p[0])+'</h3><p>'+esc(p[2])+'</p>'+
+      '<div class="price"><span class="todo">[price]</span> LYD</div>'+
+      '<a class="btn btn-wa" href="#" data-wa="Hello, I\'d like to order the Chicco '+esc(p[0])+'. Is it available?">Order on WhatsApp</a></div></article>';
+  }).join('');
+
+  var ages = [
+    {label:'Newborn (0–6 months)', recs:['Strollers for newborns','Infant car seats','Bedside cribs','Bottles & feeding']},
+    {label:'6–12 months', recs:['High chairs','Developmental toys','Weaning & feeding','Convertible car seats']},
+    {label:'1–3 years', recs:['Lightweight travel strollers','Learning toys','Bath & care','Toddler car seats']},
+    {label:'3 years +', recs:['Booster car seats','Electronic learning toys','Active play','Care products']}
+  ];
+  var chips = document.getElementById('chips'), recs = document.getElementById('recs');
+  function pick(i){
+    Array.prototype.forEach.call(chips.children, function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    recs.innerHTML = ages[i].recs.map(function(r){
+      return '<div class="rec"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>'+esc(r)+'</div>';
+    }).join('');
+  }
+  ages.forEach(function(a, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = a.label;
+    b.addEventListener('click', function(){ pick(i); });
+    chips.appendChild(b);
+  });
+  pick(0);
+
+  var branches = [
+    ['Tripoli','Ben Ashour branch','Chicco Ben Ashour Tripoli Libya'],
+    ['Tripoli','Al-Andalus branch','Chicco Hay Al Andalus Tripoli Libya'],
+    ['Tripoli','Ras Hassan branch','Chicco Ras Hassan Tripoli Libya'],
+    ['Benghazi','Venice Street branch','Chicco Venice Street Benghazi Libya']
+  ];
+  document.getElementById('branchList').innerHTML = branches.map(function(b){
+    var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b[2]);
+    return '<div class="card branch"><div class="ph">'+
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</div>'+
+      '<div class="branch-body"><span class="city">'+esc(b[0])+'</span><h3>'+esc(b[1])+'</h3>'+
+      '<p><span class="todo">[opening hours]</span> · <span class="todo">[phone]</span></p>'+
+      '<div class="branch-btns"><a class="btn btn-line" href="'+maps+'" target="_blank" rel="noopener">Directions</a>'+
+      '<a class="btn btn-wa" href="#" data-wa="Hello, I have a question for the '+esc(b[1])+'.">WhatsApp</a></div></div></div>';
+  }).join('');
+
+  // WhatsApp and "coming soon" links
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2800);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-wa], a[data-soon]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.hasAttribute('data-soon')) { showToast(a.getAttribute('data-soon')); return; }
+    if (!WHATSAPP_NUMBER) { showToast('Demo: this will open WhatsApp once the branch number is added.'); return; }
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(a.getAttribute('data-wa')), '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
