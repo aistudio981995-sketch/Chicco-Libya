@@ -151,9 +151,13 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .dots button{width:12px;height:12px;border-radius:6px;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0;transition:width .2s}
 .dots button[aria-current="true"]{width:30px;background:#fff}
 @media (max-width:760px){
-  .slides{height:auto;min-height:600px}
-  .slide{padding:0 0 120px;align-items:flex-end}
-  .slide-bg::after{background:linear-gradient(180deg,rgba(16,26,60,0) 20%,rgba(16,26,60,.6) 52%,rgba(16,26,60,.92) 100%)}
+  .slides{height:auto;min-height:720px}
+  .slide{padding:0 0 110px;align-items:flex-end}
+  .slide-bg{bottom:auto;height:62%}
+  .slide-bg img{object-position:62% 30%}
+  .slide-bg::after{background:linear-gradient(180deg,rgba(16,26,60,0) 55%,var(--navy-dark) 100%)}
+  .hero{background:var(--navy-dark)}
+  .slide-text h1,.slide-text h2{font-size:36px;margin-top:12px}
   .slide-text{text-align:left}
   .shop-now{padding:0 40px}
 }
