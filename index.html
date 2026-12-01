@@ -52,7 +52,9 @@ button{font-family:inherit}
 
 /* cloud edges */
 .cloud-top,.cloud-bottom{position:relative}
-.cloud-bottom::after,.cloud-top::before{content:"";position:absolute;left:0;right:0;height:46px;background-repeat:repeat-x;background-size:240px 46px;pointer-events:none}
+.cloud-bottom::after,.cloud-top::before{content:"";position:absolute;left:0;right:0;height:46px;background-repeat:repeat-x;background-size:240px 46px;pointer-events:none;z-index:2;animation:cloudDrift 28s linear infinite}
+.cloud-top::before{animation-direction:reverse;animation-duration:34s}
+@keyframes cloudDrift{from{background-position-x:0}to{background-position-x:240px}}
 .cloud-bottom::after{bottom:-1px}
 .cloud-top::before{top:-45px}
 .edge-cream::after,.edge-cream-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46'%3E%3Cpath fill='%23FFFBF6' d='M0 46V30c10-14 30-18 44-8 6-16 30-22 44-10 10-14 34-12 42 2 12-12 34-10 42 4 10-10 30-10 40 0 8-6 20-8 28-2V46z'/%3E%3C/svg%3E")}
@@ -109,12 +111,22 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 .slide.active{opacity:1;visibility:visible}
 .slide .wrap{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:30px;position:relative;z-index:1}
-.slide-text{flex:1 1 460px;min-width:0;color:#fff;text-align:center}
+.slide-bg{position:absolute;inset:0;overflow:hidden;background:var(--navy-dark)}
+.slide-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7.5s ease-out}
+.slide.active .slide-bg img{transform:scale(1)}
+.slide-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,26,60,.82) 0%,rgba(16,26,60,.55) 38%,rgba(16,26,60,0) 68%)}
+.slide-text{flex:0 1 560px;min-width:0;color:#fff;text-align:left;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.slide.active .slide-text>*{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+.slide.active .slide-text>*:nth-child(2){animation-delay:.08s}
+.slide.active .slide-text>*:nth-child(3){animation-delay:.16s}
+.slide.active .slide-text>*:nth-child(4){animation-delay:.24s}
+.slide.active .slide-text>*:nth-child(5){animation-delay:.32s}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .slide-text .kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:4px 16px;font-size:14px;font-weight:700;letter-spacing:.5px}
 .slide-text h1,.slide-text h2{font-family:var(--body);font-weight:800;color:#fff;font-size:clamp(40px,6vw,76px);line-height:1.05;margin:18px 0 8px;letter-spacing:-.5px}
 .slide-text h1 sup,.slide-text h2 sup{font-size:.35em;vertical-align:super}
 .slide-text .sub{font-family:var(--body);font-weight:700;font-size:clamp(22px,2.6vw,34px);margin-bottom:6px;color:#fff}
-.slide-text p{font-size:clamp(17px,1.8vw,22px);color:rgba(255,255,255,.92);max-width:520px;margin:0 auto 30px}
+.slide-text p{font-size:clamp(17px,1.8vw,22px);color:rgba(255,255,255,.95);max-width:480px;margin:0 0 30px}
 .shop-now{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 54px;border-radius:32px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:transform .15s}
 .shop-now:hover{transform:translateY(-2px)}
 .slide-art{flex:1 1 440px;min-width:0;display:flex;justify-content:center;position:relative}
@@ -131,6 +143,7 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .pill .thumb{overflow:hidden}
 .offer-blob{overflow:hidden}
 .offer-blob .ph{width:70%;height:70%}
+.offer-blob .ph-cover{width:100%;height:100%}
 .hero-ctrl{position:absolute;left:0;right:0;bottom:60px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:2}
 .hero-ctrl button.arrow{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .hero-ctrl button.arrow:hover{background:rgba(255,255,255,.15)}
@@ -138,10 +151,10 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .dots button{width:12px;height:12px;border-radius:6px;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0;transition:width .2s}
 .dots button[aria-current="true"]{width:30px;background:#fff}
 @media (max-width:760px){
-  .slides{height:auto;min-height:640px}
-  .slide{padding:36px 0 120px}
-  .slide-art{order:-1;flex-basis:100%}
-  .slide-art .disc{width:min(280px,70%)}
+  .slides{height:auto;min-height:600px}
+  .slide{padding:0 0 120px;align-items:flex-end}
+  .slide-bg::after{background:linear-gradient(180deg,rgba(16,26,60,0) 20%,rgba(16,26,60,.6) 52%,rgba(16,26,60,.92) 100%)}
+  .slide-text{text-align:left}
   .shop-now{padding:0 40px}
 }
 
@@ -180,10 +193,15 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .pill .thumb svg{width:30px;height:30px}
 
 /* offer */
-.offer{background:var(--sky-tint);padding:90px 0 120px}
+.offer{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 30%),radial-gradient(circle at 88% 80%,rgba(127,205,230,.35) 0,rgba(127,205,230,0) 38%),linear-gradient(135deg,#E8F6FB 0%,#EEF0FB 55%,#FDF1F2 100%);padding:90px 0 120px}
+.offer::after{z-index:2}
+.offer .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.offer .bubbles span{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 .offer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:56px;position:relative}
 .offer-art{flex:1 1 420px;min-width:0;display:flex;justify-content:center;position:relative}
-.offer-blob{width:min(460px,100%);aspect-ratio:1/1;background:var(--peach);border-radius:46% 54% 60% 40%/52% 44% 56% 48%;display:flex;align-items:center;justify-content:center;border:10px solid #fff}
+.offer-blob{width:min(480px,100%);aspect-ratio:1/1;background:var(--peach);border-radius:46% 54% 60% 40%/52% 44% 56% 48%;display:flex;align-items:center;justify-content:center;border:10px solid #fff;box-shadow:0 30px 60px rgba(38,59,131,.16);animation:morph 14s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:46% 54% 60% 40%/52% 44% 56% 48%}50%{border-radius:56% 44% 42% 58%/44% 58% 42% 56%}}
 .offer-blob svg{width:78%}
 .offer-text{flex:1 1 460px;min-width:0}
 .offer-list{list-style:none;padding:0;margin:26px 0 30px;display:flex;flex-direction:column;gap:20px}
@@ -192,8 +210,12 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .offer-list h4{font-size:19px;margin-bottom:2px}
 .offer-list p{color:var(--muted);font-size:15px}
 .contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;padding-top:24px;border-top:1.5px dashed #BFDCEA}
-.contact-row .phone{display:flex;gap:12px;align-items:center}
-.contact-row .phone .ic{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--wa)}
+.call-btns{display:flex;flex-wrap:wrap;gap:10px}
+.call-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:24px;background:#fff;border:1.5px solid #D6E6F2;color:var(--navy-dark);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(38,59,131,.08);transition:transform .15s,box-shadow .15s}
+.call-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(38,59,131,.14)}
+.call-btn .ic{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.call-btn b{font-family:var(--head);font-weight:800}
+.call-btn small{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
 .socials{display:flex;gap:8px}
 .socials a{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center}
 
@@ -216,10 +238,6 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 @media (max-width:1050px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prod h3{font-size:16px}.prod p{display:none}.prod .body{padding:4px 12px 14px}}
 
-/* lines strip */
-.lines{background:var(--butter);padding:34px 0}
-.lines .wrap{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:20px 40px}
-.lines span{font-family:var(--head);font-weight:600;font-size:22px;color:var(--navy);opacity:.75}
 
 /* features */
 .features{padding:70px 0}
@@ -395,7 +413,8 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
 <!-- HERO CAROUSEL -->
 <section class="hero cloud-bottom edge-cream" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides" id="slides">
-    <div class="slide active" style="background:#2E4A9A" role="group" aria-roledescription="slide" aria-label="1 of 3">
+    <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+      <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087097310000_000_00_08709743125102301_1280x1280.jpg" alt="Parents out for a walk with the Chicco Seety 2 stroller" fetchpriority="high" onerror="this.remove()"></div>
       <div class="wrap">
         <div class="slide-text">
           <span class="kicker">Travel system</span>
@@ -404,10 +423,10 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
           <p>From the hospital to the souq. One system that grows with your baby.</p>
           <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Seety 2 Trio travel system. What's the price and availability?">Shop now</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="stroller" data-photo="trio"></div></div>
       </div>
     </div>
-    <div class="slide" style="background:#C92835" role="group" aria-roledescription="slide" aria-label="2 of 3">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+      <div class="slide-bg"><img src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw0a06791f/site/16-Chi%20Siamo/Homepage/GLOBAL%20GALLERY_bedroom_801.png" alt="Father resting beside his baby in a Chicco Next2Me crib" loading="lazy" onerror="this.remove()"></div>
       <div class="wrap">
         <div class="slide-text">
           <span class="kicker">Safe sleep</span>
@@ -416,10 +435,10 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
           <p>The bedside crib that attaches to your bed, so night feeds are easier for everyone.</p>
           <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Next2Me Magic Evo. What's the price and availability?">Shop now</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="crib" data-photo="next2me"></div></div>
       </div>
     </div>
-    <div class="slide" style="background:#1F8BB5" role="group" aria-roledescription="slide" aria-label="3 of 3">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+      <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624073108_1280x1280.jpg" alt="Parent settling a baby into a Chicco car seat" loading="lazy" onerror="this.remove()"></div>
       <div class="wrap">
         <div class="slide-text">
           <span class="kicker">Car safety</span>
@@ -428,7 +447,6 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
           <p>Our team at every branch will check the right seat for your child and your car, free of charge.</p>
           <a class="shop-now" href="#help-carseat">Read the guide</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="carseat" data-photo="seat105"></div></div>
       </div>
     </div>
   </div>
@@ -515,6 +533,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
 
 <!-- WHAT WE OFFER -->
 <section class="offer cloud-top edge-sky-top cloud-bottom edge-cream">
+  <div class="bubbles" aria-hidden="true"><span style="width:120px;height:120px;left:4%;top:12%"></span><span style="width:60px;height:60px;left:44%;top:8%;animation-delay:-3s"></span><span style="width:180px;height:180px;right:-40px;top:40%;animation-delay:-5s"></span><span style="width:40px;height:40px;left:30%;bottom:14%;animation-delay:-2s"></span></div>
   <div class="wrap">
     <div class="offer-art">
       <svg class="doodle hide-m" style="top:-10px;left:6%" width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6l7 18 19 1-15 12 5 19-16-10-16 10 5-19L9 25l19-1z" fill="#FFC94D"/></svg>
@@ -530,7 +549,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
         <li><span class="ic" style="background:var(--wa)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Reserve on WhatsApp</h4><p>Send a message, we hold the product at your nearest branch, and you pay when you collect.</p></div></li>
       </ul>
       <div class="contact-row">
-        <div class="phone"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg></span><div><a href="tel:+218910700042" style="font-family:var(--head);font-weight:800;font-size:18px;color:var(--navy-dark);text-decoration:none">Benghazi 091-0700042</a><br><a href="tel:+218914776992" style="font-family:var(--head);font-weight:800;font-size:18px;color:var(--navy-dark);text-decoration:none">Tripoli 091-4776992</a></div></div>
+        <div class="call-btns"><a class="call-btn" href="tel:+218910700042"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><small>Benghazi</small><b>091-0700042</b></a><a class="call-btn" href="tel:+218914776992"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><small>Tripoli</small><b>091-4776992</b></a></div>
         <div><small style="font-weight:800;color:var(--muted)">Follow us</small><div class="socials">
           <a href="https://www.facebook.com/chiccolibya" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           <a href="https://www.instagram.com/chicco_libya1" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -549,11 +568,6 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
     <div class="tabs" role="tablist" aria-label="Product groups" id="tabs"></div>
     <div class="prod-grid" id="prodGrid" role="tabpanel" style="text-align:left"></div>
   </div>
-</section>
-
-<!-- PRODUCT LINES -->
-<section class="lines" aria-label="Chicco product lines">
-  <div class="wrap"><span>Next2Me</span><span>Polly</span><span>Seety</span><span>NaturalFeeling</span><span>PhysioForma</span><span>Goody</span></div>
 </section>
 
 <!-- FEATURES -->
@@ -753,7 +767,8 @@ document.querySelectorAll('[data-art]').forEach(function(el){
   hero.addEventListener('focusin', function(){ clearInterval(timer); });
   go(0); restart();
 })();
-document.getElementById('offerArt').innerHTML = pic('seat105', 'carseat', 'Chicco car seat');
+SCENE.carLife = 'https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624062602_1280x1280.jpg';
+document.getElementById('offerArt').innerHTML = scene('carLife', 'carseat', 'Parent and child with a Chicco car seat');
 
 /* ---------- Shop by age ---------- */
 var ages = [
