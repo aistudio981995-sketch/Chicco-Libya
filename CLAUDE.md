@@ -4,7 +4,7 @@ Notes for any Claude session working on this repository.
 
 ## The project
 - Website concept for the Chicco branches in Libya, prepared by the owner of this repo (an AI consultant) to pitch to the distributor, whom he knows personally. The owner has said he needs a website.
-- Branches (unconfirmed, verify with the distributor): Tripoli Ben Ashour, Tripoli Al-Andalus, Tripoli Ras Hassan, Benghazi Venice Street.
+- Branches (from the Chicco Libya Facebook page, confirmed by the user as accurate): Benghazi Venice Street (091-0700042), Tripoli Jaraba Street and Tripoli Hay Al-Andalus (091-4776992). Ben Ashour and Ras Hassan are no longer active. Socials: facebook.com/chiccolibya, Instagram chicco_libya1, TikTok chicco_libya.
 - Current version: English. An Arabic-first, right-to-left version comes after the meeting with the distributor.
 - The user is not yet happy with the design and will send screenshots and changes.
 
@@ -17,7 +17,8 @@ Notes for any Claude session working on this repository.
 - Brand colours from the logo: navy `#263B83` (dark `#1A2A5E`), red `#E33340` (buttons `#C92835` for contrast), plus pastels: sky `#7FCDE6`, butter, peach, mint, lilac, pink. WhatsApp green `#1A7F4B`.
 - Inspirations the user chose: the Kidioz kids-store template (cloud-edged sections, doodles, shop-by-age cards, category pills, product tabs, blog-style guide cards, coloured newsletter band) and chiccousa.com (announcement bar, two-row header with search and buying-guide menu, large product-led hero with white SHOP NOW pill, floating Contact Us button).
 - Sections in order: concept bar, announcement bar, header, hero carousel (Bravo, Next2Me Magic, car seat fitting), intro, shop by age (interactive), categories, buying help (car seat, stroller), why shop with us, featured products with tabs, product line strip, service features, AI WhatsApp assistant preview, parent guides (expandable), product support, branches, WhatsApp offers sign-up, footer.
-- Product and age images are flat SVG illustrations built in the JS `ART` object. They are placeholders until real photos arrive (official Chicco image library from the distributor, or AI-generated lifestyle photos if the user approves).
+- Photos: official Chicco images, hotlinked from Chicco's library (`PHOTO` = cut-out product shots on cdn.artsana.com, `SCENE` = lifestyle shots on chicco.it). The user approved this; the branch owner has brand permission. If a photo fails to load, the flat SVG from the `ART` object is shown instead. To find more, search chicco.it and take the cdn.artsana.com image URL.
+- `logo.svg` is the official logo; keep it.
 
 ## Libya-specific rules
 - WhatsApp is the main channel: every product, category, branch and support action opens WhatsApp with a pre-filled message. Set the number in `WHATSAPP_NUMBER` in the script; until then buttons show a preview message.
