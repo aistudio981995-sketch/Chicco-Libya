@@ -120,6 +120,17 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .slide-art{flex:1 1 440px;min-width:0;display:flex;justify-content:center;position:relative}
 .slide-art .disc{width:min(470px,90%);aspect-ratio:1/1;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
 .slide-art svg.main{width:80%;height:auto}
+.slide-art .disc{background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.18);overflow:hidden}
+.ph{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.slide-art .disc .ph{width:76%;height:76%}
+.ph-cover{display:block;width:100%;height:100%;object-fit:cover}
+.age-card .pic .ph-cover{position:absolute;inset:0}
+.prod .pic .ph{width:84%;height:84%}
+.help-art .ph{width:100%;max-width:260px;height:auto;aspect-ratio:1/1;background:#fff;border-radius:24px;mix-blend-mode:normal;padding:14px}
+.guide .pic{overflow:hidden}
+.pill .thumb{overflow:hidden}
+.offer-blob{overflow:hidden}
+.offer-blob .ph{width:70%;height:70%}
 .hero-ctrl{position:absolute;left:0;right:0;bottom:60px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:2}
 .hero-ctrl button.arrow{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .hero-ctrl button.arrow:hover{background:rgba(255,255,255,.15)}
@@ -256,7 +267,9 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 
 /* branches */
 .branches{padding:20px 0 100px}
-.branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;max-width:1000px;margin-left:auto;margin-right:auto}
+.branch .tel{font-family:var(--head);font-weight:800;font-size:18px;color:var(--navy-dark);text-decoration:none}
+.branch .tbc{background:#FFF3B0;padding:0 4px;border-radius:4px}
 .branch{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
 .branch .ic{width:52px;height:52px;border-radius:16px;margin-bottom:8px}
 .branch .city{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
@@ -264,7 +277,7 @@ header{background:#fff;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(-
 .branch p{font-size:14px;color:var(--muted);flex-grow:1;margin-bottom:12px}
 .branch .row{display:flex;gap:8px}
 .branch .row .btn{flex:1;padding:0 10px}
-@media (max-width:1050px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.branch-grid{grid-template-columns:1fr;max-width:480px}}
 @media (max-width:560px){.branch-grid{grid-template-columns:1fr}}
 
 /* whatsapp list band */
@@ -339,7 +352,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
 <body>
 
 <div class="concept">Concept preview for Chicco Libya. Not yet live.</div>
-<div class="announce">Reserve on WhatsApp, collect the same day from 4 branches in Tripoli &amp; Benghazi · <a href="#support">Details</a></div>
+<div class="announce">Reserve on WhatsApp, collect from our branches in Benghazi &amp; Tripoli · <a href="#support">Details</a></div>
 
 <header>
   <div class="wrap head">
@@ -386,24 +399,24 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
       <div class="wrap">
         <div class="slide-text">
           <span class="kicker">Travel system</span>
-          <h1>Bravo<sup>®</sup></h1>
+          <h1>Seety 2 Trio</h1>
           <div class="sub">Stroller, car seat and carrycot in one</div>
           <p>From the hospital to the souq. One system that grows with your baby.</p>
-          <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Bravo travel system. What's the price and availability?">Shop now</a>
+          <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Seety 2 Trio travel system. What's the price and availability?">Shop now</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="stroller"></div></div>
+        <div class="slide-art"><div class="disc" data-art="stroller" data-photo="trio"></div></div>
       </div>
     </div>
     <div class="slide" style="background:#C92835" role="group" aria-roledescription="slide" aria-label="2 of 3">
       <div class="wrap">
         <div class="slide-text">
           <span class="kicker">Safe sleep</span>
-          <h2>Next2Me<sup>®</sup> Magic</h2>
+          <h2>Next2Me<sup>®</sup> Magic Evo</h2>
           <div class="sub">Close to you, safe on their own</div>
           <p>The bedside crib that attaches to your bed, so night feeds are easier for everyone.</p>
-          <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Next2Me Magic. What's the price and availability?">Shop now</a>
+          <a class="shop-now" href="#" data-wa="Hello, I'm interested in the Chicco Next2Me Magic Evo. What's the price and availability?">Shop now</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="crib"></div></div>
+        <div class="slide-art"><div class="disc" data-art="crib" data-photo="next2me"></div></div>
       </div>
     </div>
     <div class="slide" style="background:#1F8BB5" role="group" aria-roledescription="slide" aria-label="3 of 3">
@@ -415,7 +428,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
           <p>Our team at every branch will check the right seat for your child and your car, free of charge.</p>
           <a class="shop-now" href="#help-carseat">Read the guide</a>
         </div>
-        <div class="slide-art"><div class="disc" data-art="carseat"></div></div>
+        <div class="slide-art"><div class="disc" data-art="carseat" data-photo="seat105"></div></div>
       </div>
     </div>
   </div>
@@ -465,7 +478,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
   <div class="wrap">
     <div class="help-grid">
       <article class="help-card" id="help-carseat" style="background:var(--navy)">
-        <div class="help-art" data-art="carseat"></div>
+        <div class="help-art" data-art="carseat" data-photo="kory"></div>
         <div class="help-body">
           <span class="kicker">Buying guide</span>
           <h2>Choosing A Car Seat</h2>
@@ -481,7 +494,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
         </div>
       </article>
       <article class="help-card" id="help-stroller" style="background:var(--red-btn)">
-        <div class="help-art" data-art="stroller"></div>
+        <div class="help-art" data-art="stroller" data-photo="goody"></div>
         <div class="help-body">
           <span class="kicker">Buying guide</span>
           <h2>Choosing A Stroller</h2>
@@ -517,11 +530,11 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
         <li><span class="ic" style="background:var(--wa)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Reserve on WhatsApp</h4><p>Send a message, we hold the product at your nearest branch, and you pay when you collect.</p></div></li>
       </ul>
       <div class="contact-row">
-        <div class="phone"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg></span><div><b style="font-family:var(--head);font-size:20px;color:var(--navy-dark)">+218 · · · · · · · ·</b><br><small style="color:var(--muted)">WhatsApp, 7 days a week</small></div></div>
+        <div class="phone"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg></span><div><a href="tel:+218910700042" style="font-family:var(--head);font-weight:800;font-size:18px;color:var(--navy-dark);text-decoration:none">Benghazi 091-0700042</a><br><a href="tel:+218914776992" style="font-family:var(--head);font-weight:800;font-size:18px;color:var(--navy-dark);text-decoration:none">Tripoli 091-4776992</a></div></div>
         <div><small style="font-weight:800;color:var(--muted)">Follow us</small><div class="socials">
-          <a href="#" data-soon="Social links will be added after the meeting." aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" data-soon="Social links will be added after the meeting." aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="#" data-soon="Social links will be added after the meeting." aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></a>
+          <a href="https://www.facebook.com/chiccolibya" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/chicco_libya1" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@chicco_libya" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></a>
         </div></div>
       </div>
     </div>
@@ -540,7 +553,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
 
 <!-- PRODUCT LINES -->
 <section class="lines" aria-label="Chicco product lines">
-  <div class="wrap"><span>Next2Me</span><span>Polly</span><span>Bravo</span><span>Natural Feeling</span><span>PhysioForma</span><span>Goody</span></div>
+  <div class="wrap"><span>Next2Me</span><span>Polly</span><span>Seety</span><span>NaturalFeeling</span><span>PhysioForma</span><span>Goody</span></div>
 </section>
 
 <!-- FEATURES -->
@@ -570,7 +583,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
       <div class="phone-top"><span class="av"><img src="logo.svg" alt=""></span><span><b style="display:block">Chicco Libya</b><small style="color:#D5EEDF">online</small></span></div>
       <div class="chat">
         <div class="msg me">Hi, my son is 9 months old. Which car seat suits him?<span class="time">21:42</span></div>
-        <div class="msg bot">Hello! At 9 months a rear-facing seat for babies and toddlers is safest. The Seat3Fit i-Size is in stock at our Ben Ashour branch. Shall I reserve one for you?<span class="time">21:42</span></div>
+        <div class="msg bot">Hello! At 9 months a rear-facing seat for babies and toddlers is safest. The Seat105 i-Size is in stock at our Hay Al-Andalus branch. Shall I reserve one for you?<span class="time">21:42</span></div>
         <div class="msg me">Yes please. Do you have it in Benghazi too?<span class="time">21:43</span></div>
         <div class="msg bot">Yes, Venice Street has it too. Reserved in your name. The branch will message you tomorrow to arrange pickup.<span class="time">21:43</span></div>
       </div>
@@ -637,11 +650,11 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:80px 0 0;margin-top:46p
     <div class="foot">
       <div>
         <span class="logo-box"><img src="logo.svg" alt="Chicco" width="82" height="46"></span>
-        <p style="max-width:320px;font-size:15px">Official distributor of Chicco baby products in Libya. Branches in Tripoli and Benghazi.</p>
+        <p style="max-width:320px;font-size:15px">Exclusive agent for Chicco (Italy) in Libya. Branches in Benghazi and Tripoli.</p>
       </div>
       <div><h4>Shop</h4><a href="#ages">Shop by age</a><a href="#categories">Categories</a><a href="#products">Best sellers</a></div>
       <div><h4>Help</h4><a href="#guides">Parent guides</a><a href="#" data-wa="Hello, I'd like to register my product warranty.">Warranty registration</a><a href="#" data-wa="Hello, I need a spare part.">Spare parts</a><a href="#" data-wa="Hello, I'd like to make a complaint.">Complaints</a></div>
-      <div><h4>Visit</h4><a href="#branches">Ben Ashour, Tripoli</a><a href="#branches">Al-Andalus, Tripoli</a><a href="#branches">Ras Hassan, Tripoli</a><a href="#branches">Venice Street, Benghazi</a></div>
+      <div><h4>Visit</h4><a href="#branches">Venice Street, Benghazi</a><a href="#branches">Jaraba Street, Tripoli</a><a href="#branches">Hay Al-Andalus, Tripoli</a></div>
     </div>
     <div class="foot-bottom"><span>Concept preview prepared for Chicco Libya.</span><span>Chicco is a trademark of Artsana S.p.A.</span></div>
   </div>
@@ -669,11 +682,52 @@ var ART = {
   sun:'<svg viewBox="0 0 200 170" aria-hidden="true"><circle cx="100" cy="80" r="34" fill="'+Y+'"/><g stroke="'+Y+'" stroke-width="8" stroke-linecap="round"><path d="M100 18v14M100 128v14M38 80h14M148 80h14M56 36l10 10M134 114l10 10M56 124l10-10M134 46l10-10"/></g><path d="M40 160a24 24 0 0 1 4-44 34 34 0 0 1 62 2 26 26 0 0 1 30 42z" fill="'+W+'" stroke="'+S+'" stroke-width="3"/></svg>'
 };
 function art(k){ return ART[k] || ART.toy; }
+
+/* ---------- Official Chicco photos (Chicco's image library: cdn.artsana.com and chicco.it) ----------
+   If a photo fails to load, the flat illustration is shown instead. */
+var CDN = 'https://cdn.artsana.com/assets/chicco/images/';
+var LIB = 'https://www.chicco.it/on/demandware.static/-/';
+var PHOTO = {
+  next2me: CDN+'05087041400000_000_01_08704154022112803_710x710.jpg',
+  polly:   CDN+'00087140430000_000_01_08714054324052801_710x710.jpg',
+  trio:    CDN+'00012819000000_000_01_08709745625080600_710x710.jpg',
+  bottle:  CDN+'00081335200000_000_01_1654875384_710x710.jpeg',
+  seat105: CDN+'04087114330000_000_01_08711443324052300_710x710.jpg',
+  kory:    CDN+'06087070950000_000_01_08707069525060900_710x710.jpg',
+  goody:   CDN+'07087040760000_000_01_08704077625052100_710x710.jpg',
+  soother: CDN+'00075033330000_000_01_07503330023092001_710x710.jpg',
+  bath:    CDN+'07087186610000_000_01_08724860025062600_710x710.jpg',
+  playbar: CDN+'06087168000000_000_01_08716860025062301_710x710.jpg',
+  sterilizer: CDN+'00007391100000_000_01_1656406270_710x710.jpeg'
+};
+var SCENE = {
+  newborn: LIB+'Sites-Chicco-Italy-Library/it_IT/dw46ddcae1/img-content-assets/content-assets-menu-hard-goods/Gravidanza%20e%20nascita-011080_000_220801_01-680x385px.jpg',
+  feeding: LIB+'Sites-Chicco-Italy-Library/it_IT/dw61d5be9b/img-content-assets/content-assets-menu-hard-goods/010219_260_260210_03_680X385.jpg',
+  toys:    LIB+'Sites-Chicco-Italy-Library/it_IT/dw52cc399e/img-content-assets/content-assets-menu-hard-goods/009604_000_220112_06-680x385.jpg',
+  travel:  LIB+'Sites-Chicco-Italy-Library/it_IT/dw4853b416/img-content-assets/content-assets-menu-hard-goods/680x385px-087163_452_250828_00.jpg',
+  car:     LIB+'Sites-catalog-italy-chicco-storefront/it_IT/dw8b7f8992/baby-box-img/GLOBAL%20GALLERY_%20CAR_2024-680x385.jpg',
+  walk:    LIB+'Sites-catalog-italy-chicco-storefront/it_IT/dw813931f5/baby-box-img/087068_875_230822_02-680x385px.jpg',
+  sleep:   LIB+'Sites-catalog-chicco-master/it_IT/dwa5cbb8d8/baby-box-nanna/079650_077_220118_01-680x385px.jpg',
+  bath:    LIB+'Sites-catalog-chicco-master/it_IT/dwdb7ba702/baby-box-bagnetto/010593_000_210922_00-680x385px.jpg'
+};
+function pic(key, artKey, alt){
+  var u = PHOTO[key];
+  if (!u) return art(artKey);
+  return '<img class="ph" src="'+u+'" alt="'+esc(alt||'')+'" loading="lazy" decoding="async" data-fallback="'+esc(artKey||'toy')+'" onerror="photoFail(this)">';
+}
+function scene(key, artKey, alt){
+  var u = SCENE[key];
+  if (!u) return art(artKey);
+  return '<img class="ph-cover" src="'+u+'" alt="'+esc(alt||'')+'" loading="lazy" decoding="async" data-fallback="'+esc(artKey||'toy')+'" onerror="photoFail(this)">';
+}
+function photoFail(img){ var d = document.createElement('span'); d.innerHTML = art(img.getAttribute('data-fallback')); img.replaceWith(d.firstChild); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 var WA_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 19z"/></svg>';
 
 document.querySelectorAll('[data-art]').forEach(function(el){
   var k = el.getAttribute('data-art');
+  var ph = el.getAttribute('data-photo');
+  if (ph && PHOTO[ph]) { el.innerHTML = pic(ph, k, ''); return; }
   el.innerHTML = el.classList.contains('disc') ? art(k).replace('<svg', '<svg class="main"') : art(k);
 });
 
@@ -699,20 +753,20 @@ document.querySelectorAll('[data-art]').forEach(function(el){
   hero.addEventListener('focusin', function(){ clearInterval(timer); });
   go(0); restart();
 })();
-document.getElementById('offerArt').innerHTML = art('carseat');
+document.getElementById('offerArt').innerHTML = pic('seat105', 'carseat', 'Chicco car seat');
 
 /* ---------- Shop by age ---------- */
 var ages = [
-  {t:'0 – 6 months', bg:'var(--pink)', a:'bottle', recs:['Newborn strollers','Infant car seats','Bedside cribs','Bottles & soothers']},
-  {t:'6 – 12 months', bg:'var(--mint)', a:'highchair', recs:['High chairs','Weaning & feeding','Activity toys','Convertible car seats']},
-  {t:'1 – 3 years', bg:'var(--peach)', a:'toy', recs:['Lightweight strollers','Learning toys','Bath & care','Toddler car seats']},
-  {t:'3 years +', bg:'var(--lilac)', a:'carseat', recs:['Booster seats','Electronic learning toys','Ride-on toys','Care products']}
+  {t:'0 – 6 months', bg:'var(--pink)', a:'bottle', s:'newborn', recs:['Newborn strollers','Infant car seats','Bedside cribs','Bottles & soothers']},
+  {t:'6 – 12 months', bg:'var(--mint)', a:'highchair', s:'feeding', recs:['High chairs','Weaning & feeding','Activity toys','Convertible car seats']},
+  {t:'1 – 3 years', bg:'var(--peach)', a:'toy', s:'toys', recs:['Lightweight strollers','Learning toys','Bath & care','Toddler car seats']},
+  {t:'3 years +', bg:'var(--lilac)', a:'carseat', s:'travel', recs:['Booster seats','Electronic learning toys','Ride-on toys','Care products']}
 ];
 var ageGrid = document.getElementById('ageGrid'), ageRecs = document.getElementById('ageRecs');
 ages.forEach(function(g, i){
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'age-card';
-  b.innerHTML = '<div class="pic" style="background:'+g.bg+'">'+art(g.a)+'</div><h3>'+esc(g.t)+'</h3><small>See what fits →</small>';
+  b.innerHTML = '<div class="pic" style="background:'+g.bg+'">'+scene(g.s, g.a, '')+'</div><h3>'+esc(g.t)+'</h3><small>See what fits →</small>';
   b.addEventListener('click', function(){ pickAge(i, true); });
   ageGrid.appendChild(b);
 });
@@ -726,26 +780,28 @@ pickAge(0);
 
 /* ---------- Categories ---------- */
 var cats = [
-  ['Strollers','stroller','var(--pink)'],['Car seats','carseat','var(--sky-tint)'],['High chairs','highchair',''],['Bottles & feeding','bottle','var(--butter)'],
-  ['Soothers','soother',''],['Sleep & cribs','crib','var(--lilac)'],['Toys','toy',''],['Bath & care','bath','var(--mint)'],['Travel systems','stroller',''],['Gift sets','book','var(--peach)']
+  ['Strollers','stroller','#fff','goody'],['Car seats','carseat','#fff','seat105'],['High chairs','highchair','#fff','polly'],['Bottles & feeding','bottle','#fff','bottle'],
+  ['Soothers','soother','#fff','soother'],['Sleep & cribs','crib','#fff','next2me'],['Toys','toy','#fff','playbar'],['Bath & care','bath','#fff','bath'],['Travel systems','stroller','#fff','trio'],['Gift sets','book','var(--peach)','']
 ];
 document.getElementById('pillCloud').innerHTML = cats.map(function(c){
-  var thumb = c[2] ? '<span class="thumb" style="background:'+c[2]+'">'+art(c[1])+'</span>' : '';
+  var thumb = c[2] ? '<span class="thumb" style="background:'+c[2]+'">'+pic(c[3], c[1], '')+'</span>' : '';
   return '<a class="pill" href="#" data-wa="Hello, what do you have in '+esc(c[0].toLowerCase())+'?">'+thumb+esc(c[0])+'</a>';
 }).join('');
 
 /* ---------- Products ---------- */
 var groups = ['Best sellers','Travel & safety','Feeding','Sleep & play'];
 var products = [
-  {n:'Next2Me Magic', c:'Sleep', g:[0,3], a:'crib', bg:'var(--lilac)', d:'Bedside crib that attaches to your bed', b:'Best seller'},
-  {n:'Polly Magic Relax', c:'High chairs', g:[0,2], a:'highchair', bg:'var(--pink)', d:'High chair that reclines into a relaxer', b:''},
-  {n:'Bravo', c:'Strollers', g:[0,1], a:'stroller', bg:'var(--sky-tint)', d:'Versatile stroller with a one-hand fold', b:'Best seller'},
-  {n:'Natural Feeling Bottle', c:'Feeding', g:[0,2], a:'bottle', bg:'var(--butter)', d:'Teat shaped to feel natural for baby', b:''},
-  {n:'Seat3Fit i-Size', c:'Car seats', g:[1], a:'carseat', bg:'var(--mint)', d:'Grows with your child from birth', b:'New'},
-  {n:'Goody Plus', c:'Strollers', g:[1], a:'stroller', bg:'var(--peach)', d:'Compact stroller that folds in seconds', b:''},
-  {n:'PhysioForma Soother', c:'Soothers', g:[2], a:'soother', bg:'var(--pink)', d:'Orthodontic soother for healthy growth', b:''},
-  {n:'Activity toys', c:'Toys', g:[3], a:'toy', bg:'var(--butter)', d:'Learning toys for every stage', b:''},
-  {n:'Bath & care', c:'Bath', g:[3], a:'bath', bg:'var(--sky-tint)', d:'Baby baths, towels and care essentials', b:''}
+  {n:'Next2Me Magic Evo', c:'Sleep', g:[0,3], a:'crib', ph:'next2me', bg:'var(--lilac)', d:'Bedside crib that attaches to your bed', b:'Best seller'},
+  {n:'Polly Armonia', c:'High chairs', g:[0,2], a:'highchair', ph:'polly', bg:'var(--pink)', d:'High chair that grows from birth to toddler', b:''},
+  {n:'Seety 2 Trio', c:'Travel systems', g:[0,1], a:'stroller', ph:'trio', bg:'var(--sky-tint)', d:'Stroller, carrycot and car seat in one', b:'Best seller'},
+  {n:'NaturalFeeling Bottle', c:'Feeding', g:[0,2], a:'bottle', ph:'bottle', bg:'var(--butter)', d:'Teat shaped to feel natural for baby', b:''},
+  {n:'Seat105 i-Size', c:'Car seats', g:[1], a:'carseat', ph:'seat105', bg:'var(--mint)', d:'Grows with your child from 40 to 105 cm', b:'New'},
+  {n:'Goody XPlus', c:'Strollers', g:[1], a:'stroller', ph:'goody', bg:'var(--peach)', d:'Compact stroller that folds in seconds', b:''},
+  {n:'Kory Essential i-Size', c:'Car seats', g:[1], a:'carseat', ph:'kory', bg:'var(--sky-tint)', d:'Infant car seat for the first journeys', b:''},
+  {n:'PhysioForma Air Soother', c:'Soothers', g:[2,3], a:'soother', ph:'soother', bg:'var(--pink)', d:'Orthodontic soother for healthy growth', b:''},
+  {n:'Steam Sterilizer', c:'Feeding', g:[2], a:'bottle', ph:'sterilizer', bg:'var(--mint)', d:'Sterilizes bottles and accessories in minutes', b:''},
+  {n:'Meraviglia Play Bar', c:'Toys', g:[3], a:'toy', ph:'playbar', bg:'var(--butter)', d:'Activity bar for play from the first months', b:''},
+  {n:'Soft Bubble Armonia', c:'Bath', g:[3], a:'bath', ph:'bath', bg:'var(--sky-tint)', d:'Baby bath that makes bath time easy', b:''}
 ];
 var tabs = document.getElementById('tabs'), prodGrid = document.getElementById('prodGrid');
 groups.forEach(function(g, i){
@@ -760,7 +816,7 @@ function showGroup(i){
 }
 function renderProducts(list){
   prodGrid.innerHTML = list.map(function(p){
-    return '<article class="prod"><div class="pic" style="background:'+p.bg+'">'+(p.b?'<span class="badge">'+esc(p.b)+'</span>':'')+art(p.a)+'</div>'+
+    return '<article class="prod"><div class="pic" style="background:'+p.bg+'">'+(p.b?'<span class="badge">'+esc(p.b)+'</span>':'')+pic(p.ph, p.a, 'Chicco '+p.n)+'</div>'+
       '<div class="body"><span class="cat">'+esc(p.c)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="price">Ask for price</div>'+
       '<a class="btn btn-wa btn-sm" href="#" data-wa="Hello, I\'d like the Chicco '+esc(p.n)+'. What is the price and is it available?">'+WA_ICON+'Order on WhatsApp</a></div></article>';
   }).join('');
@@ -784,17 +840,17 @@ document.querySelectorAll('[data-search]').forEach(function(f){
 
 /* ---------- Guides ---------- */
 var guides = [
-  {tag:'Car seats', t:'Choosing the right car seat', a:'carseat', bg:'var(--mint)', p:'The most important purchase you will make. Here is where to start.',
+  {tag:'Car seats', t:'Choosing the right car seat', a:'carseat', s:'car', bg:'var(--mint)', p:'The most important purchase you will make. Here is where to start.',
    pts:['Choose by your child\'s height and weight, not only age','Keep babies rear-facing for as long as the seat allows','Bring your car to the branch and we\'ll help you fit it']},
-  {tag:'Strollers', t:'Finding a stroller for Libyan streets', a:'stroller', bg:'var(--pink)', p:'Pavements, heat and car boots all matter.',
+  {tag:'Strollers', t:'Finding a stroller for Libyan streets', a:'stroller', s:'walk', bg:'var(--pink)', p:'Pavements, heat and car boots all matter.',
    pts:['Newborns need a stroller that lies flat or takes a carrycot','Bigger wheels cope better with uneven pavements','Look for a large sun canopy and good ventilation']},
-  {tag:'Summer', t:'Keeping baby cool in the heat', a:'sun', bg:'var(--butter)', p:'Simple habits for Libya\'s long, hot summers.',
+  {tag:'Summer', t:'Keeping baby cool in the heat', a:'sun', s:'bath', bg:'var(--butter)', p:'Simple habits for Libya\'s long, hot summers.',
    pts:['Choose breathable fabrics for seats and strollers','Never cover a stroller with a blanket; it traps heat','Offer feeds more often on very hot days']},
-  {tag:'New parents', t:'Your newborn checklist', a:'book', bg:'var(--lilac)', p:'What you really need before the big day.',
+  {tag:'New parents', t:'Your newborn checklist', a:'book', s:'sleep', bg:'var(--lilac)', p:'What you really need before the big day.',
    pts:['An infant car seat for the journey home','A safe place to sleep, such as a bedside crib','Bottles, soothers and a few soft toys']}
 ];
 document.getElementById('guideGrid').innerHTML = guides.map(function(g, i){
-  return '<article class="guide"><div class="pic" style="background:'+g.bg+'">'+art(g.a)+'</div><div class="body"><span class="tag">'+esc(g.tag)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p>'+
+  return '<article class="guide"><div class="pic" style="background:'+g.bg+'">'+scene(g.s, g.a, '')+'</div><div class="body"><span class="tag">'+esc(g.tag)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p>'+
     '<ul class="more" id="g'+i+'" hidden>'+g.pts.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
     '<button class="read" type="button" aria-expanded="false" aria-controls="g'+i+'">Read guide</button></div></article>';
 }).join('');
@@ -807,15 +863,14 @@ document.getElementById('guideGrid').addEventListener('click', function(e){
 
 /* ---------- Branches ---------- */
 var branches = [
-  ['Tripoli','Ben Ashour','Chicco Ben Ashour Tripoli Libya','var(--pink)','var(--red)'],
-  ['Tripoli','Al-Andalus','Chicco Hay Al Andalus Tripoli Libya','var(--sky-tint)','var(--navy)'],
-  ['Tripoli','Ras Hassan','Chicco Ras Hassan Tripoli Libya','var(--butter)','#8A5A00'],
-  ['Benghazi','Venice Street','Chicco Venice Street Benghazi Libya','var(--mint)','var(--wa)']
+  ['Benghazi','Venice Street','Chicco Venice Street Benghazi Libya','var(--mint)','var(--wa)','091-0700042','+218910700042'],
+  ['Tripoli','Jaraba Street','Chicco Jaraba Street Tripoli Libya','var(--pink)','var(--red)','091-4776992','+218914776992'],
+  ['Tripoli','Hay Al-Andalus','Chicco Hay Al Andalus Tripoli Libya','var(--sky-tint)','var(--navy)','091-4776992','+218914776992']
 ];
 document.getElementById('branchGrid').innerHTML = branches.map(function(b){
   var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b[2]);
   return '<div class="branch"><span class="ic" style="background:'+b[3]+';color:'+b[4]+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>'+
-    '<span class="city">'+esc(b[0])+'</span><h3>'+esc(b[1])+'</h3><p>Opening hours and phone number to be added</p>'+
+    '<span class="city">'+esc(b[0])+'</span><h3>'+esc(b[1])+'</h3><p><a class="tel" href="tel:'+b[6]+'">'+esc(b[5])+'</a><br><span class="tbc">Opening hours to be added</span></p>'+
     '<div class="row"><a class="btn btn-outline btn-sm" href="'+maps+'" target="_blank" rel="noopener">Directions</a><a class="btn btn-wa btn-sm" href="#" data-wa="Hello, I have a question for the '+esc(b[1])+' branch.">'+WA_ICON+'Chat</a></div></div>';
 }).join('');
 
