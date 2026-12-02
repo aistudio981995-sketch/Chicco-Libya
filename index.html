@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Montserrat: the typeface of the official Chicco websites (chicco.it, chicco.ae) -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 /* A photo that fails shows a quiet neutral tile with the logo, never clip art. */
 function noPhoto(){ return '<img class="ph-none" src="logo.svg" alt="">'; }
@@ -706,6 +706,173 @@ footer{background:var(--soft);color:var(--text);--focus:var(--ink);border-top:1p
   .prod{transition:border-color .2s}
   .prod:hover{border-color:#B9BBC2}
 }
+
+/* =====================================================================
+   Life layer (round 4)
+   Keeps the official Chicco structure (Montserrat, square uppercase
+   buttons, centred section titles) and adds the energy of Chicco's own
+   campaign pages: a full-screen photo hero with big type, large category
+   tiles, the Chicco blue and red as colour blocks, and purposeful motion.
+   ===================================================================== */
+:root{
+  --brand:#263B83; --brand-dark:#1A2A5E; --brand-red:#E33340; --sky:#7FCDE6; --sky-soft:#E4F4FB;
+}
+
+/* ---- Hero: full-screen photo, big type ---- */
+.hero{--hero-h:auto}
+.slide{position:relative;min-height:calc(100svh - 150px);min-height:max(520px, calc(100svh - 150px))}
+.slide-bg{position:absolute;inset:0;height:auto;background:var(--brand-dark)}
+.slide-bg::after,[dir=rtl] .slide-bg::after{content:"";display:block;position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,32,74,.92) 0%,rgba(20,32,74,.62) 38%,rgba(20,32,74,0) 66%)}
+.slide-bg.nophoto::after{display:none}
+.slide>.wrap{position:relative;z-index:1;flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.slide-text,.slide .slide-text{background:none;align-items:flex-start;text-align:start;padding:0 0 76px;max-width:none;flex:0 0 auto}
+.slide-text .label,.slide-text .label{color:#fff;font-size:13px;letter-spacing:.14em;display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.slide-text .label::before{content:"";display:block;width:28px;height:3px;background:var(--brand-red)}
+.slide-text h2,.slide .slide-text h2{color:#fff;font-weight:800;font-size:clamp(44px,12vw,56px);line-height:.98;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;max-width:12ch}
+.slide-text p,.slide .slide-text p{color:rgba(255,255,255,.92);font-size:17px;line-height:1.5;margin:0 0 26px;max-width:36ch}
+.slide-text .btn-red,.slide .slide-text .btn-red{background:#fff;color:var(--ink);min-height:52px;padding:0 34px}
+.slide-text .btn-red:hover{background:var(--sky);color:var(--ink)}
+.slide-text{--focus:#fff}
+.hero-ctrl{inset-inline:var(--gutter);justify-content:flex-start;bottom:24px}
+.dots .pill{background:rgba(255,255,255,.4)}
+.dots button[aria-current="true"] .pill{background:#fff}
+@media (min-width:1024px){
+  .hero{background:var(--brand-dark)}
+  .slide{display:flex;grid-template-columns:none;min-height:clamp(600px,calc(100svh - 150px),900px)}
+  .slide-bg{position:absolute;inset:0;grid-column:auto;min-height:0}
+  .slide-bg::after,[dir=rtl] .slide-bg::after{background:linear-gradient(to right,rgba(20,32,74,.88) 0%,rgba(20,32,74,.55) 40%,rgba(20,32,74,0) 72%)}
+  [dir=rtl] .slide-bg::after{background:linear-gradient(to left,rgba(20,32,74,.88) 0%,rgba(20,32,74,.55) 40%,rgba(20,32,74,0) 72%)}
+  .slide>.wrap{justify-content:center;padding-inline:var(--gutter)}
+  .slide-text,.slide .slide-text{padding:0 0 40px}
+  .slide-text .label{font-size:15px}
+  .slide-text h2,.slide .slide-text h2{color:#fff;font-size:clamp(64px,7.2vw,112px);max-width:11ch;margin-bottom:22px}
+  .slide-text p,.slide .slide-text p{color:rgba(255,255,255,.92);font-size:20px;max-width:34ch;margin-bottom:34px}
+  .slide-text .btn-red,.slide .slide-text .btn-red{background:#fff;color:var(--ink)}
+  .slide-text .btn-red:hover{background:var(--sky)}
+  .slide-text{--focus:#fff}
+  .hero-ctrl{inset-inline:var(--gutter);justify-content:flex-start;bottom:36px;max-width:1200px;margin-inline:auto}
+  .dots .pill,.dots button[aria-current="true"] .pill{background:rgba(255,255,255,.35)}
+  .dots .run .pill::after{background:#fff}
+  .hero-ctrl .arrow,.hero-ctrl .pause{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+  .hero-ctrl .arrow:hover,.hero-ctrl .pause:hover{background:rgba(255,255,255,.15)}
+  .slide-bg.nophoto+.wrap h2{color:#fff}.slide-bg.nophoto+.wrap p{color:rgba(255,255,255,.9)}.slide-bg.nophoto+.wrap .label{color:#fff}
+  .slide-bg.nophoto+.wrap .btn-red{background:#fff;color:var(--ink)}
+}
+
+/* Hero motion: the photo drifts in slowly, the text rises in line by line on every slide */
+.motion .slide .slide-text>*{opacity:0;translate:0 28px}
+.motion .slide.in .slide-text>*{opacity:1;translate:0 0;transition:opacity .8s var(--ease),translate .9s var(--ease)}
+.motion .slide.in .slide-text>:nth-child(1){transition-delay:.15s}
+.motion .slide.in .slide-text>:nth-child(2){transition-delay:.28s}
+.motion .slide.in .slide-text>:nth-child(3){transition-delay:.44s}
+.motion .slide.in .slide-text>:nth-child(4){transition-delay:.58s}
+.motion .slide.in .slide-text h2{clip-path:inset(0 0 -10% 0)}
+.motion .slide.in .slide-text .label::before{animation:grow .8s .3s var(--ease) backwards}
+@keyframes grow{from{width:0}}
+.motion .hero .slide-bg img{animation:none;scale:1.12;transition:scale 9s cubic-bezier(.2,.6,.3,1)}
+.motion .hero .slide.in .slide-bg img{scale:1}
+
+/* ---- Categories: big tiles that lift ---- */
+.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{position:relative;display:flex;flex-direction:column;background:var(--sky-soft);overflow:hidden;transition:background-color .3s,translate .3s var(--ease),box-shadow .3s}
+.cat .media{aspect-ratio:1/1;background:transparent;padding:14px}
+.cat .media .ph{object-fit:contain;mix-blend-mode:multiply;transition:scale .5s var(--ease)}
+.cat .cat-name{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;padding:12px 14px 14px;margin:0;font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);line-height:1.25;min-height:58px;background:#fff;border-top:3px solid var(--brand)}
+.cat .cat-name .i{width:18px;height:18px;flex:none;color:var(--brand-red);transition:translate .3s var(--ease)}
+.cat:first-child{grid-column:span 2}
+.cat:first-child .media{aspect-ratio:16/9}
+@media (min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cat:first-child{grid-column:span 3}.cat:first-child .media{aspect-ratio:21/9}}
+@media (min-width:1024px){
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .cat:first-child{grid-column:span 2;grid-row:span 2}
+  .cat:first-child .media{aspect-ratio:auto;flex:1}
+  .cat:first-child .cat-name{font-size:22px;min-height:76px;padding:18px 22px}
+  .cat .cat-name{font-size:15px;padding:14px 18px 16px}
+  .cat .media{padding:22px}
+}
+@media (hover:hover){
+  .cat:hover{translate:0 -6px;box-shadow:0 18px 40px -18px rgba(26,42,94,.45);background:#D3ECF7}
+  .cat:hover .media .ph{scale:1.08}
+  .cat:hover .cat-name .i{translate:4px 0}
+  [dir=rtl] .cat:hover .cat-name .i{translate:-4px 0}
+}
+
+/* ---- Product cards: equal heights, titles and buttons on the same lines ---- */
+.prod-grid{align-items:stretch}
+.prod{height:100%}
+.prod .cat-l{min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod h3{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod .d{min-height:2.9em}
+.prod .reserve{margin-top:auto}
+.prod .d{margin-bottom:14px}
+
+/* ---- Colour: Chicco blue and red as blocks, pale blue tints instead of grey ---- */
+:root{--tint:#E8EEF8;--tint-2:#D9E3F4;--red:#C92835}
+.band h2::after{content:"";display:block;width:48px;height:4px;background:var(--brand-red);margin:16px auto 0}
+.sec-head h2,.h2,.display{font-size:clamp(28px,2.2vw + 16px,46px);line-height:1.1;font-weight:800;letter-spacing:0}
+.sec-head h2::after,.intro h1::after{content:"";display:block;width:48px;height:4px;background:var(--brand-red);margin:16px auto 0}
+.motion .sec-head.rv h2::after,.motion .intro .rv h1::after{width:0;transition:width .8s .35s var(--ease)}
+.motion .sec-head.rv.in h2::after,.motion .intro .rv.in h1::after{width:48px}
+.sec-head p{font-size:17px;color:var(--text)}
+.intro h1{font-size:clamp(32px,3vw + 16px,60px);line-height:1.05;max-width:900px}
+.intro .label{color:var(--brand-red)}
+.intro .lead{font-size:clamp(16px,.4vw + 14px,19px)}
+.trust{background:var(--tint)}
+.trust .i{color:var(--brand)}
+/* Shop by age */
+.age-card[aria-pressed="true"] .t{color:var(--ink);box-shadow:inset 0 -3px var(--brand-red)}
+.age-card .t{padding-bottom:8px}
+.age-recs{background:var(--tint)}
+.rec .i{color:var(--red)}
+/* Categories: soft tints taken from the photos, cycled */
+.cat:nth-child(3n+2){background:#FBEDE8}
+.cat:nth-child(3n){background:#E6F3EE}
+@media (hover:hover){.cat:nth-child(3n+2):hover{background:#F7DDD4}.cat:nth-child(3n):hover{background:#D3EADF}}
+/* Advice: car seat chapter on Chicco blue, stroller chapter on pale blue */
+#help-carseat .story-panel{background:var(--brand);color:#fff;--focus:#fff}
+#help-carseat h3,#help-carseat p{color:#fff}
+#help-carseat .label{color:var(--sky)}
+#help-carseat .btn{background:#fff;color:var(--ink)}
+#help-carseat .btn:hover{background:var(--sky)}
+#help-carseat .link{color:#fff}
+#help-stroller .story-panel{background:var(--tint)}
+.story h3{font-size:clamp(26px,2.4vw + 12px,48px);font-weight:800;line-height:1.05}
+.motion .story.rv .story-panel>*{opacity:0;translate:0 24px;transition:opacity .7s var(--ease),translate .8s var(--ease)}
+.motion .story.rv.in .story-panel>*{opacity:1;translate:0 0}
+.motion .story.rv.in .story-panel>:nth-child(2){transition-delay:.12s}
+.motion .story.rv.in .story-panel>:nth-child(3){transition-delay:.24s}
+.motion .story.rv.in .story-panel>:nth-child(4){transition-delay:.36s}
+.motion .story.rv .media{clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease)}
+.motion .story.flip.rv .media{clip-path:inset(0 100% 0 0)}
+.motion .story.rv.in .media{clip-path:inset(0 0 0 0)}
+/* Products */
+.prod .cat-l{color:var(--red)}
+@media (hover:hover){
+  .prod,.guide,.branch{transition:translate .3s var(--ease),box-shadow .3s,border-color .2s}
+  .prod:hover,.guide:hover,.branch:hover{translate:0 -4px;box-shadow:0 16px 36px -18px rgba(26,42,94,.4);border-color:var(--tint-2)}
+}
+.tab-ink{background:var(--brand-red);height:3px}
+/* Assistant on pale blue */
+.assistant{background:var(--tint)}
+.checks .i{color:var(--brand)}
+/* Branches */
+.branches{background:#fff}
+.branch .city{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+/* Offers band: full-bleed Chicco blue */
+.band{background:var(--brand);color:#fff;border-top:0;--focus:#fff}
+.band h2,.band .lead{color:#fff}
+.band .label{color:var(--sky)}
+.band .sec-head h2::after,.band h2::after{background:var(--brand-red)}
+.join .btn{background:#fff;color:var(--ink)}
+.join .btn:hover{background:var(--sky);color:var(--ink)}
+.join-note{color:rgba(255,255,255,.8)}
+/* Footer keeps a light background so the logo shows as supplied; a Chicco blue rule on top */
+footer{border-top:4px solid var(--brand)}
+/* Guides: titles, text and links line up across the row */
+.guide h3{min-height:2.6em;line-height:1.3}
+.guide p{min-height:4.8em}
+@media (prefers-reduced-motion:reduce){.cat,.prod,.guide,.branch{transition:none}.cat:hover,.prod:hover,.guide:hover,.branch:hover{translate:none}}
 </style>
 </head>
 <body>
@@ -1137,7 +1304,7 @@ document.addEventListener('click', function(e){
     dots.appendChild(d);
   });
   function paint(){
-    if (desk.matches) slides.forEach(function(sl, j){ sl.classList.toggle('in', j === cur); });
+    slides.forEach(function(sl, j){ sl.classList.toggle('in', j === cur); });
     Array.prototype.forEach.call(dots.children, function(d, j){
       d.setAttribute('aria-current', j === cur ? 'true' : 'false');
       d.classList.remove('run');
@@ -1178,7 +1345,6 @@ document.addEventListener('click', function(e){
     else {
       slides.forEach(function(sl){ sl.inert = false; sl.classList.add('active'); });
       cur = Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1)); paint();
-      slides.forEach(function(sl){ sl.classList.add('in'); });
     }
   }
   if (desk.addEventListener) desk.addEventListener('change', setup);
@@ -1270,7 +1436,7 @@ var cats = [
 ];
 var catGrid = document.getElementById('catGrid');
 catGrid.innerHTML = cats.map(function(c, i){
-  return '<button class="cat" type="button" data-cat="'+i+'"><span class="media">'+pic(c[1], '')+'</span><span>'+esc(c[0])+'</span></button>';
+  return '<button class="cat" type="button" data-cat="'+i+'"><span class="media">'+pic(c[1], '')+'</span><span class="cat-name">'+esc(c[0])+icon('chev', 'i-dir')+'</span></button>';
 }).join('');
 catGrid.addEventListener('click', function(e){
   var b = e.target.closest('[data-cat]'); if (!b) return;
