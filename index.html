@@ -874,6 +874,69 @@ footer{border-top:4px solid var(--brand)}
 .guide p{min-height:4.8em}
 .num{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.cat,.prod,.guide,.branch{transition:none}.cat:hover,.prod:hover,.guide:hover,.branch:hover{translate:none}}
+
+/* =====================================================================
+   UK retail layer (round 5)
+   Patterns from leading UK retail sites (John Lewis, Mamas & Papas,
+   JoJo Maman Bébé, M&S, Next) and the GOV.UK type and spacing scales:
+   start-aligned title rows with a link on the right, one rhythm of
+   whitespace between modules, wider content, 16px body text, a header
+   that steps aside while you read, back to top on long phone pages.
+   ===================================================================== */
+body{font-size:16px;line-height:1.6}
+.lead,.sec-head p{max-width:62ch}
+:root{--sec:48px}
+@media (min-width:1024px){:root{--sec:80px}}
+@media (min-width:1280px){:root{--gutter:40px}.wrap{max-width:1360px}}
+
+/* Title row: title on the start side, link on the end side, intro text below */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;text-align:start;margin-inline:0;max-width:none;margin-bottom:24px}
+.sec-head h2{flex:1 1 auto;min-width:0;font-size:clamp(26px,1.4vw + 18px,40px);line-height:1.1}
+.sec-head h2::after,.band h2::after{margin:14px 0 0}
+.sec-head p{flex-basis:100%;margin:4px 0 0;font-size:17px}
+.sec-head .head-link{flex:none;padding-bottom:6px;white-space:nowrap}
+.sec-head .head-link .i{display:none}
+@media (min-width:1024px){.sec-head{margin-bottom:32px}}
+.prod-head .sec-head{margin-inline:0}
+.tabs,.filter-note{justify-content:flex-start}
+@media (min-width:1024px){.tabs{justify-content:flex-start}.prod-head{display:block}}
+/* The brand statement and the offers band stay centred, as UK sites do for one-off editorial lines */
+.intro .wrap,.band .wrap{text-align:center}
+.intro h1::after,.band h2::after{margin-inline:auto}
+
+/* One rhythm of whitespace: neighbouring white sections share one gap, no rules between them */
+.ages,.products{border-top:0}
+.sec:not(.assistant):not(.band)+.sec:not(.assistant):not(.band){padding-top:0}
+.advice{padding-top:var(--sec)}
+.cats+.advice{padding-top:0}
+
+/* Hero: big but within the UK range; one filled button plus one underlined link */
+.slide{min-height:min(80vh,760px);min-height:min(80svh,760px)}
+@media (max-width:1023px){.slide{min-height:max(520px,min(80svh,700px))}}
+.slide-text h2,.slide .slide-text h2{font-size:clamp(44px,5vw + 16px,88px);line-height:1}
+@media (min-width:1024px){.slide-text h2,.slide .slide-text h2{font-size:clamp(56px,5vw + 16px,88px)}}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.hero-link{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.hero-link:hover{color:var(--sky)}
+
+/* Shop by category: shorter on phones */
+@media (max-width:639px){
+  .cat .media{aspect-ratio:4/3;padding:10px}
+  .cat:first-child .media{aspect-ratio:16/9}
+  .cat .cat-name{min-height:52px;font-size:13px;padding:10px 12px 12px}
+}
+
+/* Header steps aside on scroll down and comes back on scroll up */
+header{transition:box-shadow .2s,translate .3s var(--ease)}
+header.is-up{translate:0 -100%}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
+:target,[id]{scroll-margin-top:24px}
+
+/* Back to top on long pages (phones and tablets), on the side away from the WhatsApp button */
+.to-top{position:fixed;inset-inline-start:16px;bottom:20px;z-index:25;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.to-top .i{rotate:-90deg}
+.to-top[hidden]{display:none}
+@media (min-width:1024px){.to-top{display:none}}
 </style>
 </head>
 <body>
@@ -957,7 +1020,7 @@ footer{border-top:4px solid var(--brand)}
           <span class="label">Travel system</span>
           <h2>Seety 2 Trio</h2>
           <p>Stroller, carrycot and car seat in one system, from the first ride home.</p>
-          <button class="btn btn-red" type="button" data-quick="trio">Discover</button>
+          <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="trio">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Seety 2 Trio. Which branch has it?">Reserve on WhatsApp</a></div>
         </div>
       </div>
     </div>
@@ -968,7 +1031,7 @@ footer{border-top:4px solid var(--brand)}
           <span class="label">Safe sleep</span>
           <h2>Next2Me<sup>®</sup> Magic Evo</h2>
           <p>The bedside crib that attaches to your bed, so night feeds are easier.</p>
-          <button class="btn btn-red" type="button" data-quick="next2me">Discover</button>
+          <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="next2me">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Next2Me Magic Evo. Which branch has it?">Reserve on WhatsApp</a></div>
         </div>
       </div>
     </div>
@@ -1058,6 +1121,7 @@ footer{border-top:4px solid var(--brand)}
     <div class="prod-head">
       <div class="sec-head" style="margin-bottom:0">
         <h2>Featured <em>products</em></h2>
+        <a class="link head-link" href="#categories">Browse by category</a>
         <p>Tap a product for details, then reserve it at your branch.</p>
       </div>
     </div>
@@ -1097,6 +1161,7 @@ footer{border-top:4px solid var(--brand)}
   <div class="wrap">
     <div class="sec-head">
       <h2>Parent <em>guides</em></h2>
+      <a class="link head-link" href="#" data-wa="Hello, I have a question for the Chicco Libya team.">Ask our team</a>
       <p>Short, practical advice from our in-store team.</p>
     </div>
     <div class="rail guide-grid" id="guideGrid"></div>
@@ -1172,6 +1237,7 @@ footer{border-top:4px solid var(--brand)}
 <a class="contact-fab" href="#" data-wa="Hello Chicco Libya, I have a question." aria-label="Chat with us on WhatsApp"><svg class="i"><use href="#i-wa"/></svg><span>Chat with us</span></a>
 
 <!-- Product quick view -->
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top" hidden><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-in">
     <span class="sheet-grab" aria-hidden="true"></span>
@@ -1578,7 +1644,20 @@ document.addEventListener('click', function(e){
 /* ---------- Header line once the page scrolls ---------- */
 (function(){
   var header = document.getElementById('siteHeader'), ticking = false;
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); ticking = false; }
+  var lastY = window.scrollY, toTop = document.getElementById('toTop');
+  function busy(){ return navWrap.classList.contains('open') || !searchPanel.hidden || document.getElementById('sheet').open || header.contains(document.activeElement); }
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 8);
+    if (Math.abs(y - lastY) > 8) {
+      header.classList.toggle('is-up', y > lastY && y > header.offsetHeight + 120 && !busy());
+      lastY = y;
+    }
+    if (y < 10) header.classList.remove('is-up');
+    toTop.hidden = y < window.innerHeight * 2;
+    ticking = false;
+  }
+  toTop.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'}); document.querySelector('#siteHeader a').focus({preventScroll:true}); });
   window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   onScroll();
 })();
