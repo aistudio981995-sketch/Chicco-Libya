@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chicco Libya | Website concept</title>
+<title>Chicco Libya | Official Chicco website for Libya (concept)</title>
 <meta name="description" content="Concept homepage for Chicco in Libya: genuine baby products, WhatsApp reservations and branches in Tripoli and Benghazi.">
 <!-- Concept for discussion: keep out of search engines until the distributor approves. -->
 <meta name="robots" content="noindex, nofollow">
@@ -13,8 +13,8 @@
 <link rel="preload" as="image" href="https://cdn.artsana.com/assets/chicco/images/04087097310000_000_00_08709743125102301_1280x1280.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Readex Pro: one family drawn for Latin and Arabic together, so the Arabic version matches -->
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Montserrat: the typeface of the official Chicco websites (chicco.it, chicco.ae) -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 /* A photo that fails shows a quiet neutral tile with the logo, never clip art. */
 function noPhoto(){ return '<img class="ph-none" src="logo.svg" alt="">'; }
@@ -31,7 +31,7 @@ if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches
   --soft:#F5F6F9; --sky-tint:#EAF6FB; --tbc:#FFF3B0;
   --wa:#1A7F4B; --wa-dark:#146A3E;
   --focus:var(--navy);
-  --font:'Readex Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font:'Montserrat',Arial,sans-serif;
   --gutter:16px; --sec:56px;
   --r-input:8px; --r-tag:4px; --r-card:12px; --r-sheet:20px;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -475,141 +475,236 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 @media (min-width:640px){#toast{inset-inline:auto;left:50%;max-width:440px;transform:translateX(-50%)}}
 
 /* =====================================================================
-   Colour and motion layer
-   Brand colour blocks (navy, Chicco red, sky) and purposeful motion.
-   Everything here is switched off by prefers-reduced-motion.
+   Official Chicco layer
+   Matches the official Chicco web standard (chicco.it, chicco.com,
+   chicco.ae): Montserrat, Chicco ink #1D1F2D, white and light-grey
+   layouts, square uppercase buttons, colour carried by photography,
+   red only for highlights. Motion is quiet and switched off by
+   prefers-reduced-motion.
    ===================================================================== */
-:root{--text:#3B4366; --sky:#7FCDE6; --sky-soft:#E4F4FB}
-
-/* ---- Type: bigger, tighter headings, calmer and more readable text ---- */
-h1,h2,h3{font-weight:700}
-h1 em,h2 em,h3 em{font-style:normal;color:var(--red-btn)}
-.display{font-size:clamp(40px,4.4vw + 22px,92px);line-height:.98;letter-spacing:-.04em;margin-top:14px}
-.sec-head{max-width:760px}
-.sec-head h2,.h2{font-size:clamp(32px,2.6vw + 21px,60px);line-height:1.02;letter-spacing:-.035em}
-.sec-head p,.lead,.story p,.band .lead,.assistant .lead{font-size:clamp(17px,.3vw + 16px,20px);line-height:1.6;color:var(--text);max-width:56ch}
-.sec-head p{margin-top:14px}
-.label{display:flex;align-items:center;gap:10px;color:var(--red-btn);font-weight:600}
-.label::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor;flex-shrink:0}
-h3{font-weight:600}
-.trust b{font-size:16px}
-.trust span{font-size:14px}
-.trust .i{color:var(--red-btn)}
-@media (min-width:900px){.intro .wrap{grid-template-columns:7fr 5fr}.intro .lead{margin-bottom:10px}}
-
-/* ---- Buttons and cards: a little lift and colour on hover ---- */
-.btn{transition:background-color .2s,border-color .2s,color .2s,translate .25s var(--ease),box-shadow .25s,scale .15s var(--ease)}
-@media (hover:hover){
-  .btn:hover{translate:0 -2px;box-shadow:0 10px 22px -10px rgba(26,42,94,.45)}
-  .prod,.cat,.guide,.branch{transition:transform .35s var(--ease),box-shadow .35s}
-  .prod:hover,.cat:hover,.guide:hover,.branch:hover{transform:translateY(-4px)}
-  .prod:hover .media,.cat:hover .media{background:var(--sky-soft)}
+:root{
+  --font:'Montserrat',Arial,sans-serif;
+  --ink:#1D1F2D; --navy-dark:#1D1F2D; --navy:#1D1F2D; --text:#333333; --muted:#6B6E78;
+  --soft:#F5F5F5; --soft-2:#EFEFEF; --line:#E3E4E8; --line-strong:#808288;
+  --red:#E83552; --red-btn:#1D1F2D;
+  --r-input:0; --r-tag:0; --r-card:0; --r-sheet:0;
 }
-.media{transition:background-color .35s}
+body{font-size:15px;line-height:1.6;color:var(--text)}
+h1,h2,h3,h4{color:var(--ink);font-weight:700;letter-spacing:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:normal;color:inherit}
 
-/* ---- Scroll progress ---- */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:left;scale:var(--sp,0) 1;z-index:70;pointer-events:none}
-[dir=rtl] .progress{transform-origin:right}
+/* Section titles: uppercase, bold, centred, as on chicco.it */
+.sec-head{max-width:720px;margin-inline:auto;text-align:center;margin-bottom:28px}
+.sec-head h2,.h2,.display{font-size:clamp(22px,1vw + 18px,30px);line-height:1.25;text-transform:uppercase;letter-spacing:.01em}
+.sec-head p{font-size:15px;color:var(--muted);margin:10px auto 0;max-width:60ch}
+.lead{font-size:16px;line-height:1.65;color:var(--text);max-width:62ch}
+:lang(ar) .sec-head h2,:lang(ar) .h2,:lang(ar) .display{text-transform:none}
+.label{display:block;font:700 12px/1.4 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.label::before{content:none}
+h3{font-size:16px;font-weight:700}
+@media (min-width:1024px){.sec-head{margin-bottom:40px}h3{font-size:17px}}
 
-/* ---- Hero: navy text panel on phones, larger titles ---- */
-@media (max-width:1023px){
-  .slide{background:var(--navy-dark)}
-  .slide-text{--focus:#fff}
-  .slide-text h2{font-size:clamp(36px,8vw + 8px,48px);color:#fff}
-  .slide-text .label{color:var(--sky)}
-  .slide-text p{color:rgba(255,255,255,.84);font-size:17px}
-  .dots .pill{background:rgba(255,255,255,.4)}
-  .dots button[aria-current="true"] .pill{background:#fff}
-}
+/* Buttons: square, uppercase, Chicco ink */
+.btn{border-radius:0;min-height:48px;padding:0 30px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transition:background-color .2s,color .2s,border-color .2s}
+.btn:active{scale:1}
+.btn-red,.btn-navy,.btn-wa{background:var(--ink);color:#fff}
+.btn-red:hover,.btn-navy:hover,.btn-wa:hover{background:#000}
+.btn-wa .i{color:#25D366}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-sm{min-height:44px;padding:0 18px;font-size:12px}
+.link{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.link .i{display:none}
+
+/* Tiles: product cut-outs on white, scenes full bleed, square corners */
+.media{border-radius:0;background:var(--soft)}
+.ph-none{opacity:.12}
+
+/* Utility bars */
+.concept{background:#1D1F2D;color:#C6C7CE}
+.announce{background:var(--soft);color:var(--ink);font-size:12px;padding:8px 16px}
+.announce b{font-weight:700}
+
+/* Header with a visible search field on desktop, like chicco.it */
+header.scrolled{box-shadow:0 1px 0 var(--line)}
+.nav a{font-weight:500}
+.head-search{display:none}
 @media (min-width:1024px){
-  .slide-text{max-width:640px}
-  .slide-text h2{font-size:clamp(56px,5vw + 12px,96px);letter-spacing:-.04em;line-height:.98}
-  .slide-text .label{color:#fff}
+  .head{gap:28px}
+  .nav{gap:24px}
+  .nav a{font-size:14px}
+  .nav a::after{height:2px;bottom:20px}
+  .head-search{display:flex;flex:0 1 340px;margin-inline-start:auto}
+  .head-search .search{width:100%;border-color:var(--line-strong);max-width:none}
+  .head-search input{font-size:14px;min-height:42px}
+  #searchBtn{display:none}
+  .nav-wrap{margin-inline-end:0}
+}
+.search{border-radius:0}
+
+/* Hero: photo with a light panel, dark uppercase title, dash indicators */
+@media (max-width:1023px){
+  .slide{background:var(--soft)}
+  .slide-text{align-items:center;text-align:center;padding:24px 0 64px}
+  .slide-text p{margin-inline:auto}
+  .slide-text h2{font-size:26px}
+  .hero-ctrl{inset-inline:0;justify-content:center;bottom:22px}
+}
+.slide-text .label{color:var(--red)}
+.slide-text h2{text-transform:uppercase;letter-spacing:.01em;line-height:1.15}
+.slide-text p{color:var(--text)}
+.dots button{width:auto;height:24px;padding:0 3px}
+.dots .pill,.dots button[aria-current="true"] .pill{height:3px;border-radius:0}
+.dots .pill{width:24px;background:#C6C7CE}
+.dots button[aria-current="true"] .pill{width:48px;background:var(--ink)}
+@media (min-width:1024px){
+  .hero{background:var(--soft)}
+  .slide{min-height:clamp(440px,36vw,560px);display:grid;grid-template-columns:5fr 7fr;align-items:center}
+  .slide-bg{position:relative;inset:auto;grid-column:2;grid-row:1;height:100%;min-height:inherit}
+  .slide-bg::after,[dir=rtl] .slide-bg::after{display:none}
+  .slide>.wrap{grid-column:1;grid-row:1;padding-inline:clamp(24px,4vw,64px)}
+  .slide-text{max-width:440px}
+  .slide-text .label{color:var(--red)}
+  .slide-text h2{color:var(--ink);font-size:clamp(28px,1.4vw + 16px,38px);margin-bottom:12px}
+  .slide-text p{color:var(--text);font-size:16px;margin-bottom:28px}
+  .slide-text .btn-red{background:var(--ink);color:#fff}
+  .slide-text .btn-red:hover{background:#000}
+  .slide-text{--focus:var(--ink)}
+  .hero-ctrl{bottom:20px}
+  .dots .pill{background:#C6C7CE}
+  .dots button[aria-current="true"] .pill{background:#C6C7CE}
+  .dots .run .pill::after{background:var(--ink)}
+  .hero-ctrl .arrow,.hero-ctrl .pause{border-radius:0;border-color:#C6C7CE;color:var(--ink);background:#fff}
+  .hero-ctrl .arrow:hover,.hero-ctrl .pause:hover{background:var(--soft)}
 }
 
-/* ---- Brand ticker ---- */
-.ticker{background:var(--red-btn);color:#fff;overflow:hidden;padding:18px 0}
-.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
-.ticker-set{display:flex;align-items:center;gap:28px;padding-inline-end:28px;font-size:clamp(20px,1.4vw + 15px,32px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.ticker i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.55}
-.ticker:hover .ticker-track{animation-play-state:paused}
-@keyframes tick{to{translate:-50% 0}}
-[dir=rtl] .ticker-track{animation-name:tick-rtl}
-@keyframes tick-rtl{to{translate:50% 0}}
-
-/* ---- Shop by age on Chicco sky blue ---- */
-.ages{background:var(--sky)}
-.ages h2,.ages .sec-head p{color:var(--navy-dark)}
-.ages .age-card .t{color:var(--navy-dark)}
-.ages .rail-bar{background:rgba(26,42,94,.18)}
-.age-card .media{transition:outline-color .2s,scale .35s var(--ease)}
-@media (hover:hover){.age-card:hover .media{scale:1.02}}
-
-/* ---- Advice chapters as colour blocks ---- */
-.advice{padding-top:var(--sec)}
-.story{gap:0;align-items:stretch}
-.story-panel{--focus:#fff;background:var(--red-btn);color:#fff;padding:32px var(--gutter) 40px;margin-inline:calc(var(--gutter) * -1);display:flex;flex-direction:column;justify-content:center}
-.story.flip .story-panel{background:var(--navy-dark)}
-.story-panel .label{color:#fff}
-.story.flip .story-panel .label{color:var(--sky)}
-.story-panel h3{color:#fff;font-size:clamp(30px,2.2vw + 20px,52px);letter-spacing:-.035em;line-height:1.02;font-weight:700}
-.story-panel p{color:rgba(255,255,255,.9)}
-.story-panel .btn-wa{background:#fff;color:var(--navy-dark)}
-.story-panel .btn-wa .i{color:var(--wa)}
-.story-panel .btn-wa:hover{background:#F1F3F8}
-.story-panel .link{color:#fff}
-.story .media{overflow:hidden}
+/* Intro and service strip */
+.intro .wrap{text-align:center}
+.intro h1{margin:10px auto 0;max-width:760px}
+.intro .lead{margin:16px auto 0}
+.trust{background:var(--soft);border:0;padding:24px 20px;margin-top:36px;text-align:start}
+.trust .i{color:var(--ink)}
+.trust b{font-size:14px;color:var(--ink)}
+.trust span{font-size:13px;color:var(--muted)}
 @media (min-width:900px){
-  .story{border-radius:20px;overflow:hidden;grid-template-columns:7fr 5fr}
-  .story.flip{grid-template-columns:5fr 7fr}
-  .story .media{border-radius:0;aspect-ratio:auto;min-height:520px}
-  .story-panel{margin:0;padding:56px 48px}
+  .intro .wrap{display:block}
+  .trust{padding:28px 32px}
 }
 
-/* ---- Assistant on navy ---- */
-.assistant{background:var(--navy-dark);color:#fff;--focus:#fff}
-.assistant h2{color:#fff}
-.assistant h2 em{color:var(--sky)}
-.assistant .label{color:var(--sky)}
-.assistant .lead{color:rgba(255,255,255,.84)}
-.assistant .checks li{color:#fff}
-.assistant .checks .i{color:var(--sky)}
-.chat{color:var(--ink)}
-.chat-panel{border:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+/* Shop by age: white with boxed choices, grey recommendation panel */
+.ages{background:#fff;border-top:1px solid var(--line)}
+.age-card .media{outline-offset:0;outline-width:2px}
+.age-card .t{text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+.age-card[aria-pressed="true"] .t{color:var(--ink);font-weight:700}
+.age-recs{background:var(--soft);border-radius:0}
+.rec-head{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--ink)}
+.rec .media{background:#fff;border-radius:0}
+.rec .i{color:var(--ink)}
 
-/* ---- Offers band in Chicco red ---- */
-.band{background:var(--red-btn)}
-.band .label{color:#fff}
-.band .lead{color:rgba(255,255,255,.9)}
-.join-note{color:rgba(255,255,255,.85)}
+/* Categories: uppercase names under each tile */
+.cat .media{background:var(--soft)}
+.cat span{text-align:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
 
-/* ---- Branches ---- */
-@media (hover:hover){.branch:hover{box-shadow:0 18px 40px -24px rgba(26,42,94,.45)}}
+/* Advice: photo with a light editorial panel (as in chicco.it "La crescita da vicino") */
+.story{gap:0}
+.story-panel{background:var(--soft);padding:28px var(--gutter) 36px;margin-inline:calc(var(--gutter) * -1);display:flex;flex-direction:column;justify-content:center}
+.story .label{color:var(--red);margin-bottom:10px}
+.story h3{font-size:clamp(22px,1vw + 18px,30px);text-transform:uppercase;line-height:1.2;letter-spacing:.01em;margin-bottom:12px}
+.story p{color:var(--text);font-size:15px}
+.story .media{border-radius:0}
+@media (min-width:900px){
+  .story{align-items:stretch;grid-template-columns:7fr 5fr;gap:0}
+  .story.flip{grid-template-columns:5fr 7fr}
+  .story .media{aspect-ratio:auto;min-height:460px}
+  .story-panel{margin:0;padding:48px}
+  .story+.story{margin-top:48px}
+}
 
-/* ---- Motion: reveals (only with the .motion class) ---- */
-.motion .rv{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .35s var(--ease),box-shadow .35s;transition-delay:var(--d,0ms),var(--d,0ms),0ms,0ms}
+/* Products: white cards with a thin border, cut-outs on white */
+.products{border-top:1px solid var(--line)}
+.prod-head .sec-head{margin-inline:auto}
+.tabs{justify-content:flex-start}
+.tab{font-size:14px;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:700}
+.tab-ink{background:var(--ink)}
+@media (min-width:1024px){.tabs{justify-content:center}}
+.prod{border:1px solid var(--line);background:#fff;padding:12px 12px 14px}
+.prod .media{background:#fff}
+.prod .cat-l{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.05em}
+.prod h3{font-size:15px;font-weight:700;color:var(--ink)}
+.prod h3 button::after{border-radius:0}
+.prod .reserve{align-self:stretch;justify-content:center;min-height:42px;margin-top:12px;padding:0 12px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.prod .reserve .i{color:#25D366}
+.prod .reserve:hover{background:#000;color:#fff;text-decoration:none}
+@media (min-width:1024px){.prod{padding:16px 16px 18px}.prod-grid{gap:24px}}
+.filter-note{justify-content:center}
+
+/* Quick view */
+.sheet{border-radius:12px 12px 0 0}
+@media (min-width:900px){.sheet{border-radius:0}}
+.sheet h2{text-transform:uppercase;font-size:22px;letter-spacing:.01em}
+@media (min-width:900px){.sheet h2{font-size:26px}}
+.sheet-cat{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.05em}
+.sheet-media{background:#fff;border:1px solid var(--line)}
+.pick label{border-radius:0}
+.pick input:checked{border-color:var(--ink)}
+.pick input::before{background:var(--ink)}
+.facts .i{color:var(--ink)}
+
+/* Assistant: light grey panel, the WhatsApp chat brings the colour */
+.assistant{background:var(--soft)}
+.assistant .label{color:var(--red)}
+.assistant .h2{margin-top:10px}
+.checks .i{color:var(--ink)}
+.chat-panel{border-radius:0;border:1px solid var(--line)}
+
+/* Guides, support, branches */
+.guide{border-radius:0}
+.guide .label{color:var(--red)}
+.guide h3{font-size:16px}
+.sup b{font-size:15px}
+.sup>.i,.sup .chev{color:var(--ink)}
+.branch{border-radius:0;border:1px solid var(--line)}
+.branch .tel{color:var(--ink)}
+.branch .tel .i{color:var(--ink)}
+
+/* Offers: light band with a centred call to action, like the chicco.it newsletter */
+.band{background:#fff;color:var(--ink);border-top:1px solid var(--line);--focus:var(--ink)}
+.band .wrap{text-align:center}
+.band .label{color:var(--red);margin-bottom:10px}
+.band h2{color:var(--ink)}
+.band .lead{color:var(--text);margin:10px auto 0}
+.join{margin-top:24px}
+.join .btn{background:var(--ink);color:#fff}
+.join .btn:hover{background:#000}
+.join .btn .i{color:#25D366}
+.join-note{color:var(--muted)}
+@media (min-width:900px){.band .wrap{display:block}.join{margin-top:24px}}
+
+/* Footer: light, as on chicco.it, with the logo shown as supplied (no white box) */
+footer{background:var(--soft);color:var(--text);--focus:var(--ink);border-top:1px solid var(--line)}
+.foot .logo-box{background:none;padding:0;border-radius:0}
+.foot .logo-box img{height:44px}
+.foot h4{color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.foot a.fl{color:var(--text);font-size:14px}
+.foot a.fl:hover{color:var(--ink);text-decoration:underline}
+.socials a{color:var(--ink)}
+.socials a:hover{background:#E6E7EA}
+.foot-bottom{border-top-color:#DADBE0;color:var(--muted)}
+@media (min-width:640px){.foot{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}}
+
+/* Floating WhatsApp button stays WhatsApp green and round: it is WhatsApp's own mark */
+#toast{border-radius:0}
+
+/* ---- Quiet motion (only with the .motion class; off under reduced motion) ---- */
+.motion .rv{opacity:0;translate:0 16px;transition:opacity .7s var(--ease),translate .7s var(--ease);transition-delay:var(--d,0ms)}
 .motion .rv.in{opacity:1;translate:0 0}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.split .w>span{display:inline-block}
-.motion .split .w>span{translate:0 108%;transition:translate 1s var(--ease);transition-delay:calc(var(--i,0) * 55ms + var(--d,0ms))}
-.motion .split.in .w>span{translate:0 0}
-.motion .rv-img{clip-path:inset(10% 6% 10% 6%);transition:clip-path 1.3s var(--ease)}
-.motion .rv-img img{scale:1.18;transition:scale 1.8s var(--ease)}
-.motion .rv-img.in{clip-path:inset(0 0 0 0)}
-.motion .rv-img.in img{scale:1}
-/* hero: words rise on the slide that is showing */
-.motion .slide .split .w>span{translate:0 108%}
-.motion .slide.in .split .w>span{translate:0 0}
-.motion .slide .slide-text .label,.motion .slide .slide-text p,.motion .slide .slide-text .btn{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease),background-color .2s,box-shadow .25s}
-.motion .slide.in .slide-text .label{opacity:1;translate:0 0;transition-delay:.05s}
-.motion .slide.in .slide-text p{opacity:1;translate:0 0;transition-delay:.35s}
-.motion .slide.in .slide-text .btn{opacity:1;translate:0 0;transition-delay:.5s}
-.motion .hero .slide-bg img{animation:heroIn 1.8s var(--ease) backwards}
-@keyframes heroIn{from{scale:1.14}}
-/* light parallax on large photos where scroll-driven animation is supported */
-@supports (animation-timeline: view()){
-  .motion .story .media .ph-cover,.motion .guide .media .ph-cover{inset:-7% 0 auto;height:114%;animation:drift linear both;animation-timeline:view()}
-  @keyframes drift{from{translate:0 -5%}to{translate:0 5%}}
+.motion .hero .slide-bg img{animation:heroIn 1.6s var(--ease) backwards}
+@keyframes heroIn{from{scale:1.06;opacity:.6}}
+@media (hover:hover){
+  .prod:hover .media .ph,.cat:hover .media .ph{scale:1.05}
+  .prod{transition:border-color .2s}
+  .prod:hover{border-color:#B9BBC2}
 }
 </style>
 </head>
@@ -642,7 +737,6 @@ h3{font-weight:600}
   <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.6 2.5h-3.3v12.9a2.8 2.8 0 1 1-2-2.7V9.3a6.1 6.1 0 1 0 5.3 6.1V8.8a7.6 7.6 0 0 0 4.4 1.4V6.9a4.4 4.4 0 0 1-4.4-4.4z"/></symbol>
 </svg>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="concept">Concept preview for Chicco Libya. Not yet live.</div>
 <div class="announce"><b>Reserve on WhatsApp</b> · pay when you collect in store</div>
 
@@ -658,6 +752,13 @@ h3{font-weight:600}
         <li><a href="#support">Warranty &amp; parts<svg class="i i-dir"><use href="#i-chev"/></svg></a></li>
       </ul>
     </nav>
+    <form class="head-search" role="search" data-search>
+      <div class="search">
+        <label class="sr" for="q2">Search products</label>
+        <input id="q2" type="search" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
+      </div>
+    </form>
     <div class="head-tools">
       <button class="icon-btn" type="button" id="searchBtn" aria-label="Search products" aria-expanded="false" aria-controls="searchPanel"><svg class="i i-24"><use href="#i-search"/></svg></button>
       <a class="icon-btn" href="#branches" aria-label="Find a branch"><svg class="i i-24"><use href="#i-pin"/></svg></a>
@@ -688,7 +789,7 @@ h3{font-weight:600}
           <span class="label">Travel system</span>
           <h2>Seety 2 Trio</h2>
           <p>Stroller, carrycot and car seat in one system, from the first ride home.</p>
-          <button class="btn btn-red" type="button" data-quick="trio">See details</button>
+          <button class="btn btn-red" type="button" data-quick="trio">Discover</button>
         </div>
       </div>
     </div>
@@ -699,7 +800,7 @@ h3{font-weight:600}
           <span class="label">Safe sleep</span>
           <h2>Next2Me<sup>®</sup> Magic Evo</h2>
           <p>The bedside crib that attaches to your bed, so night feeds are easier.</p>
-          <button class="btn btn-red" type="button" data-quick="next2me">See details</button>
+          <button class="btn btn-red" type="button" data-quick="next2me">Discover</button>
         </div>
       </div>
     </div>
@@ -728,9 +829,6 @@ h3{font-weight:600}
     </ul>
   </div>
 </section>
-
-<!-- BRAND TICKER -->
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"><div class="ticker-set"><span>Genuine Chicco</span><i></i><span>Reserve on WhatsApp</span><i></i><span>Pay when you collect</span><i></i><span>Car seat fitting</span><i></i><span>Benghazi</span><i></i><span>Tripoli</span><i></i></div></div></div>
 
 <!-- SHOP BY AGE -->
 <section class="sec ages" id="ages">
@@ -896,6 +994,7 @@ h3{font-weight:600}
       </div>
       <div><h4>Shop</h4><a class="fl" href="#ages">Shop by age</a><a class="fl" href="#categories">Categories</a><a class="fl" href="#products">Featured products</a></div>
       <div><h4>Help</h4><a class="fl" href="#guides">Parent guides</a><a class="fl" href="#" data-wa="Hello, I'd like to register my product warranty.">Warranty</a><a class="fl" href="#" data-wa="Hello, I need a spare part.">Spare parts</a><a class="fl" href="#" data-wa="Hello, I'd like to make a complaint.">Complaints</a></div>
+      <div><h4>Chicco World</h4><a class="fl" href="https://www.chicco.com/" target="_blank" rel="noopener">Chicco international</a><a class="fl" href="https://www.chicco.com/product-recall-middle-east-countries.html" target="_blank" rel="noopener">Product safety alerts</a><a class="fl" href="https://www.chicco.com/declarations.html" target="_blank" rel="noopener">Declarations of conformity</a><a class="fl" href="https://www.artsana.com/" target="_blank" rel="noopener">Artsana Group</a></div>
       <div class="foot-visit"><h4>Visit</h4><a class="fl" href="#branches">Venice Street, Benghazi</a><a class="fl" href="#branches">Jaraba Street, Tripoli</a><a class="fl" href="#branches">Hay Al-Andalus, Tripoli</a><a class="fl" href="tel:+218910700042">Benghazi <span class="num">091-0700042</span></a><a class="fl" href="tel:+218914776992">Tripoli <span class="num">091-4776992</span></a></div>
     </div>
     <div class="foot-bottom"><span>Concept preview prepared for Chicco Libya.</span><span>Chicco is a trademark of Artsana S.p.A.</span></div>
@@ -1292,52 +1391,21 @@ document.addEventListener('click', function(e){
 });
 
 
-/* ---------- Motion: split headings, staggered reveals, ticker, progress ---------- */
+/* ---------- Quiet motion: sections fade up once as they come into view ---------- */
 (function(){
-  var html = document.documentElement;
-  /* ticker: duplicate the set so the loop is seamless */
-  var tt = document.getElementById('tickerTrack'); tt.appendChild(tt.firstElementChild.cloneNode(true));
-  /* scroll progress */
-  var bar = document.getElementById('progress'), tk = false;
-  function prog(){ tk = false; var h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0); }
-  addEventListener('scroll', function(){ if (!tk){ tk = true; requestAnimationFrame(prog); } }, {passive:true}); prog();
-  if (!html.classList.contains('motion')) return;
-  function split(el){
-    var i = 0;
-    (function walk(node){
-      Array.prototype.slice.call(node.childNodes).forEach(function(n){
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function(p){
-            if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
-            var w = document.createElement('span'), s = document.createElement('span');
-            w.className = 'w'; s.textContent = p; s.style.setProperty('--i', i++); w.appendChild(s); frag.appendChild(w);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && n.tagName === 'SUP') {
-          var w = document.createElement('span'), s = document.createElement('span');
-          w.className = 'w'; s.style.setProperty('--i', i++); n.parentNode.replaceChild(w, n); s.appendChild(n); w.appendChild(s);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    })(el);
-    el.classList.add('split');
-  }
-  document.querySelectorAll('.display, .sec-head h2, main .h2, .story-panel h3, .slide-text h2').forEach(split);
-  /* staggered reveals: each group's children come in one after another */
+  if (!document.documentElement.classList.contains('motion')) return;
   function mark(sel, stagger){
     document.querySelectorAll(sel).forEach(function(el){
       var k = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.classList.add('rv'); if (stagger) el.style.setProperty('--d', Math.min(k, 6) * 80 + 'ms');
+      el.classList.add('rv'); if (stagger) el.style.setProperty('--d', Math.min(k, 5) * 70 + 'ms');
     });
   }
-  mark('.sec-head > p, .intro .lead, .intro .label, .story-panel > .label, .story-panel > p, .story-actions, .assistant .lead, .assistant .label, .band .lead, .band .label, .join, .chat-panel, .age-recs', false);
-  mark('.trust li, .age-card, .cat, .guide, .sup-list li, .branch, .checks li', true);
-  document.querySelectorAll('.story .media').forEach(function(m){ m.classList.add('rv-img'); });
+  mark('.sec-head, .intro .wrap > *, .story, .assistant .wrap > *, .band .wrap > *, .age-recs', false);
+  mark('.age-card, .cat, .guide, .sup-list li, .branch', true);
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
-  document.querySelectorAll('.rv, .rv-img, main .split').forEach(function(el){ if (!el.closest('.slide')) io.observe(el); });
+  }, {threshold: 0.1, rootMargin: '0px 0px -5% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
 
 /* ---------- Header line once the page scrolls ---------- */
