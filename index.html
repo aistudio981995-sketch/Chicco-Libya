@@ -146,7 +146,8 @@ header.scrolled{box-shadow:0 1px 0 var(--line)}
   .logo img{height:44px}
   .menu-btn{display:none}
   .nav-wrap{position:static;display:block;opacity:1;translate:none;box-shadow:none;border:0;padding:0;margin-inline-end:auto;background:none;transition:none}
-  .nav{display:flex;gap:28px}
+  .nav{display:flex;gap:clamp(16px,2vw,28px)}
+  .nav a{white-space:nowrap}
   .nav a{min-height:76px;border:0;font-size:15px;position:relative}
   .nav a .i{display:none}
   .nav a::after{content:"";position:absolute;inset-inline:0;bottom:22px;height:1.5px;background:var(--navy-dark);scale:0 1;transform-origin:var(--from,left);transition:scale .25s var(--ease)}
@@ -573,6 +574,7 @@ h3{font-weight:600}
 .assistant .lead{color:rgba(255,255,255,.84)}
 .assistant .checks li{color:#fff}
 .assistant .checks .i{color:var(--sky)}
+.chat{color:var(--ink)}
 .chat-panel{border:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
 
 /* ---- Offers band in Chicco red ---- */
@@ -1036,7 +1038,7 @@ document.addEventListener('click', function(e){
     dots.appendChild(d);
   });
   function paint(){
-    slides.forEach(function(sl, j){ sl.classList.toggle('in', j === cur); });
+    if (desk.matches) slides.forEach(function(sl, j){ sl.classList.toggle('in', j === cur); });
     Array.prototype.forEach.call(dots.children, function(d, j){
       d.setAttribute('aria-current', j === cur ? 'true' : 'false');
       d.classList.remove('run');
@@ -1074,7 +1076,11 @@ document.addEventListener('click', function(e){
   }, {passive:true});
   function setup(){
     if (desk.matches) go(cur);
-    else { slides.forEach(function(sl){ sl.inert = false; sl.classList.add('active'); }); paint(); }
+    else {
+      slides.forEach(function(sl){ sl.inert = false; sl.classList.add('active'); });
+      cur = Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1)); paint();
+      slides.forEach(function(sl){ sl.classList.add('in'); });
+    }
   }
   if (desk.addEventListener) desk.addEventListener('change', setup);
   setup();
