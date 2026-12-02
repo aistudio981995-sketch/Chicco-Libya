@@ -20,6 +20,8 @@
 function noPhoto(){ return '<img class="ph-none" src="logo.svg" alt="">'; }
 function heroFail(img){ var p = img.parentNode; p.classList.add('nophoto'); img.outerHTML = noPhoto(); }
 function photoFail(img){ img.outerHTML = noPhoto(); }
+/* Motion layer: only when the visitor has not asked for reduced motion */
+if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');
 </script>
 <style>
 /* ===== Tokens ===== */
@@ -470,6 +472,143 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 #toast{position:fixed;inset-inline:16px 88px;bottom:20px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r-input);font-size:14px;opacity:0;pointer-events:none;translate:0 8px;transition:opacity .2s,translate .2s var(--ease);z-index:60}
 #toast.show{opacity:1;translate:0 0}
 @media (min-width:640px){#toast{inset-inline:auto;left:50%;max-width:440px;transform:translateX(-50%)}}
+
+/* =====================================================================
+   Colour and motion layer
+   Brand colour blocks (navy, Chicco red, sky) and purposeful motion.
+   Everything here is switched off by prefers-reduced-motion.
+   ===================================================================== */
+:root{--text:#3B4366; --sky:#7FCDE6; --sky-soft:#E4F4FB}
+
+/* ---- Type: bigger, tighter headings, calmer and more readable text ---- */
+h1,h2,h3{font-weight:700}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--red-btn)}
+.display{font-size:clamp(40px,4.4vw + 22px,92px);line-height:.98;letter-spacing:-.04em;margin-top:14px}
+.sec-head{max-width:760px}
+.sec-head h2,.h2{font-size:clamp(32px,2.6vw + 21px,60px);line-height:1.02;letter-spacing:-.035em}
+.sec-head p,.lead,.story p,.band .lead,.assistant .lead{font-size:clamp(17px,.3vw + 16px,20px);line-height:1.6;color:var(--text);max-width:56ch}
+.sec-head p{margin-top:14px}
+.label{display:flex;align-items:center;gap:10px;color:var(--red-btn);font-weight:600}
+.label::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor;flex-shrink:0}
+h3{font-weight:600}
+.trust b{font-size:16px}
+.trust span{font-size:14px}
+.trust .i{color:var(--red-btn)}
+@media (min-width:900px){.intro .wrap{grid-template-columns:7fr 5fr}.intro .lead{margin-bottom:10px}}
+
+/* ---- Buttons and cards: a little lift and colour on hover ---- */
+.btn{transition:background-color .2s,border-color .2s,color .2s,translate .25s var(--ease),box-shadow .25s,scale .15s var(--ease)}
+@media (hover:hover){
+  .btn:hover{translate:0 -2px;box-shadow:0 10px 22px -10px rgba(26,42,94,.45)}
+  .prod,.cat,.guide,.branch{transition:transform .35s var(--ease),box-shadow .35s}
+  .prod:hover,.cat:hover,.guide:hover,.branch:hover{transform:translateY(-4px)}
+  .prod:hover .media,.cat:hover .media{background:var(--sky-soft)}
+}
+.media{transition:background-color .35s}
+
+/* ---- Scroll progress ---- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:left;scale:var(--sp,0) 1;z-index:70;pointer-events:none}
+[dir=rtl] .progress{transform-origin:right}
+
+/* ---- Hero: navy text panel on phones, larger titles ---- */
+@media (max-width:1023px){
+  .slide{background:var(--navy-dark)}
+  .slide-text{--focus:#fff}
+  .slide-text h2{font-size:clamp(36px,8vw + 8px,48px);color:#fff}
+  .slide-text .label{color:var(--sky)}
+  .slide-text p{color:rgba(255,255,255,.84);font-size:17px}
+  .dots .pill{background:rgba(255,255,255,.4)}
+  .dots button[aria-current="true"] .pill{background:#fff}
+}
+@media (min-width:1024px){
+  .slide-text{max-width:640px}
+  .slide-text h2{font-size:clamp(56px,5vw + 12px,96px);letter-spacing:-.04em;line-height:.98}
+  .slide-text .label{color:#fff}
+}
+
+/* ---- Brand ticker ---- */
+.ticker{background:var(--red-btn);color:#fff;overflow:hidden;padding:18px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker-set{display:flex;align-items:center;gap:28px;padding-inline-end:28px;font-size:clamp(20px,1.4vw + 15px,32px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.ticker i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.55}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{translate:-50% 0}}
+[dir=rtl] .ticker-track{animation-name:tick-rtl}
+@keyframes tick-rtl{to{translate:50% 0}}
+
+/* ---- Shop by age on Chicco sky blue ---- */
+.ages{background:var(--sky)}
+.ages h2,.ages .sec-head p{color:var(--navy-dark)}
+.ages .age-card .t{color:var(--navy-dark)}
+.ages .rail-bar{background:rgba(26,42,94,.18)}
+.age-card .media{transition:outline-color .2s,scale .35s var(--ease)}
+@media (hover:hover){.age-card:hover .media{scale:1.02}}
+
+/* ---- Advice chapters as colour blocks ---- */
+.advice{padding-top:var(--sec)}
+.story{gap:0;align-items:stretch}
+.story-panel{--focus:#fff;background:var(--red-btn);color:#fff;padding:32px var(--gutter) 40px;margin-inline:calc(var(--gutter) * -1);display:flex;flex-direction:column;justify-content:center}
+.story.flip .story-panel{background:var(--navy-dark)}
+.story-panel .label{color:#fff}
+.story.flip .story-panel .label{color:var(--sky)}
+.story-panel h3{color:#fff;font-size:clamp(30px,2.2vw + 20px,52px);letter-spacing:-.035em;line-height:1.02;font-weight:700}
+.story-panel p{color:rgba(255,255,255,.9)}
+.story-panel .btn-wa{background:#fff;color:var(--navy-dark)}
+.story-panel .btn-wa .i{color:var(--wa)}
+.story-panel .btn-wa:hover{background:#F1F3F8}
+.story-panel .link{color:#fff}
+.story .media{overflow:hidden}
+@media (min-width:900px){
+  .story{border-radius:20px;overflow:hidden;grid-template-columns:7fr 5fr}
+  .story.flip{grid-template-columns:5fr 7fr}
+  .story .media{border-radius:0;aspect-ratio:auto;min-height:520px}
+  .story-panel{margin:0;padding:56px 48px}
+}
+
+/* ---- Assistant on navy ---- */
+.assistant{background:var(--navy-dark);color:#fff;--focus:#fff}
+.assistant h2{color:#fff}
+.assistant h2 em{color:var(--sky)}
+.assistant .label{color:var(--sky)}
+.assistant .lead{color:rgba(255,255,255,.84)}
+.assistant .checks li{color:#fff}
+.assistant .checks .i{color:var(--sky)}
+.chat-panel{border:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+
+/* ---- Offers band in Chicco red ---- */
+.band{background:var(--red-btn)}
+.band .label{color:#fff}
+.band .lead{color:rgba(255,255,255,.9)}
+.join-note{color:rgba(255,255,255,.85)}
+
+/* ---- Branches ---- */
+@media (hover:hover){.branch:hover{box-shadow:0 18px 40px -24px rgba(26,42,94,.45)}}
+
+/* ---- Motion: reveals (only with the .motion class) ---- */
+.motion .rv{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease),transform .35s var(--ease),box-shadow .35s;transition-delay:var(--d,0ms),var(--d,0ms),0ms,0ms}
+.motion .rv.in{opacity:1;translate:0 0}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block}
+.motion .split .w>span{translate:0 108%;transition:translate 1s var(--ease);transition-delay:calc(var(--i,0) * 55ms + var(--d,0ms))}
+.motion .split.in .w>span{translate:0 0}
+.motion .rv-img{clip-path:inset(10% 6% 10% 6%);transition:clip-path 1.3s var(--ease)}
+.motion .rv-img img{scale:1.18;transition:scale 1.8s var(--ease)}
+.motion .rv-img.in{clip-path:inset(0 0 0 0)}
+.motion .rv-img.in img{scale:1}
+/* hero: words rise on the slide that is showing */
+.motion .slide .split .w>span{translate:0 108%}
+.motion .slide.in .split .w>span{translate:0 0}
+.motion .slide .slide-text .label,.motion .slide .slide-text p,.motion .slide .slide-text .btn{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease),background-color .2s,box-shadow .25s}
+.motion .slide.in .slide-text .label{opacity:1;translate:0 0;transition-delay:.05s}
+.motion .slide.in .slide-text p{opacity:1;translate:0 0;transition-delay:.35s}
+.motion .slide.in .slide-text .btn{opacity:1;translate:0 0;transition-delay:.5s}
+.motion .hero .slide-bg img{animation:heroIn 1.8s var(--ease) backwards}
+@keyframes heroIn{from{scale:1.14}}
+/* light parallax on large photos where scroll-driven animation is supported */
+@supports (animation-timeline: view()){
+  .motion .story .media .ph-cover,.motion .guide .media .ph-cover{inset:-7% 0 auto;height:114%;animation:drift linear both;animation-timeline:view()}
+  @keyframes drift{from{translate:0 -5%}to{translate:0 5%}}
+}
 </style>
 </head>
 <body>
@@ -501,6 +640,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
   <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.6 2.5h-3.3v12.9a2.8 2.8 0 1 1-2-2.7V9.3a6.1 6.1 0 1 0 5.3 6.1V8.8a7.6 7.6 0 0 0 4.4 1.4V6.9a4.4 4.4 0 0 1-4.4-4.4z"/></symbol>
 </svg>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="concept">Concept preview for Chicco Libya. Not yet live.</div>
 <div class="announce"><b>Reserve on WhatsApp</b> · pay when you collect in store</div>
 
@@ -573,7 +713,10 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 <!-- INTRO + TRUST -->
 <section class="sec intro">
   <div class="wrap">
-    <h1 class="display">The official home of Chicco in Libya</h1>
+    <div>
+      <span class="label">Italian baby care since 1958</span>
+      <h1 class="display">The official home of <em>Chicco</em> in Libya</h1>
+    </div>
     <p class="lead">Everything in our branches is imported by the official distributor, so you know it's the real thing. See the range in Benghazi and Tripoli, or reserve on WhatsApp and pay when you collect.</p>
     <ul class="trust">
       <li><svg class="i"><use href="#i-shield"/></svg><div><b>Genuine Chicco</b><span>From the official distributor</span></div></li>
@@ -584,11 +727,14 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
   </div>
 </section>
 
+<!-- BRAND TICKER -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"><div class="ticker-set"><span>Genuine Chicco</span><i></i><span>Reserve on WhatsApp</span><i></i><span>Pay when you collect</span><i></i><span>Car seat fitting</span><i></i><span>Benghazi</span><i></i><span>Tripoli</span><i></i></div></div></div>
+
 <!-- SHOP BY AGE -->
 <section class="sec ages" id="ages">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Shop by age</h2>
+      <h2>Shop by <em>age</em></h2>
       <p>Pick your child's age to see where to start.</p>
     </div>
     <div class="rail age-row" id="ageGrid"></div>
@@ -601,7 +747,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 <section class="sec cats" id="categories">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Shop by category</h2>
+      <h2>Shop by <em>category</em></h2>
     </div>
     <div class="cat-grid" id="catGrid"></div>
   </div>
@@ -613,7 +759,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
   <div class="wrap">
     <article class="story" id="help-carseat">
       <div class="media"><img class="ph-cover" src="https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624073108_1280x1280.jpg" alt="Parent settling a baby into a Chicco car seat" loading="lazy" decoding="async" onerror="photoFail(this)"></div>
-      <div>
+      <div class="story-panel">
         <span class="label">Car seat fitting</span>
         <h3>Bring your car. We'll fit the seat with you.</h3>
         <p>A car seat only protects your child when it is fitted correctly in your car. Tell us your child's age and your car, and we'll suggest seats that fit. Then come to any branch and we'll fit it together, so you can do it yourself next time.</p>
@@ -625,7 +771,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
     </article>
     <article class="story flip" id="help-stroller">
       <div class="media" data-scene="walk"></div>
-      <div>
+      <div class="story-panel">
         <span class="label">Strollers</span>
         <h3>Push it, fold it, lift it. Then decide.</h3>
         <p>A stroller has to suit your streets, your car boot and your arms. Try the models side by side in store and our team will help you compare them honestly.</p>
@@ -643,7 +789,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
   <div class="wrap">
     <div class="prod-head">
       <div class="sec-head" style="margin-bottom:0">
-        <h2>Featured products</h2>
+        <h2>Featured <em>products</em></h2>
         <p>Tap a product for details, then reserve it at your branch.</p>
       </div>
     </div>
@@ -659,7 +805,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
   <div class="wrap">
     <div>
       <span class="label">Coming soon</span>
-      <h2 class="h2" style="margin-top:10px">A Chicco assistant on WhatsApp</h2>
+      <h2 class="h2" style="margin-top:10px">A Chicco assistant <em>on WhatsApp</em></h2>
       <p class="lead">Ask in Arabic or English. It suggests products for your child's age, checks which branch has them, and hands you to our team when you want a person.</p>
       <ul class="checks">
         <li><svg class="i"><use href="#i-check"/></svg>Answers only from official Chicco information</li>
@@ -682,7 +828,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 <section class="sec guides" id="guides">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Parent guides</h2>
+      <h2>Parent <em>guides</em></h2>
       <p>Short, practical advice from our in-store team.</p>
     </div>
     <div class="rail guide-grid" id="guideGrid"></div>
@@ -694,7 +840,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 <section class="sec support" id="support">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Warranty, parts &amp; repairs</h2>
+      <h2>Warranty, parts <em>&amp; repairs</em></h2>
       <p>Official Chicco support in Libya, handled on WhatsApp.</p>
     </div>
     <ul class="sup-list">
@@ -710,7 +856,7 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
 <section class="sec branches" id="branches">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Visit a branch</h2>
+      <h2>Visit a <em>branch</em></h2>
       <p>Try the range in person and get advice from our team.</p>
     </div>
     <div class="branch-grid" id="branchGrid"></div>
@@ -890,6 +1036,7 @@ document.addEventListener('click', function(e){
     dots.appendChild(d);
   });
   function paint(){
+    slides.forEach(function(sl, j){ sl.classList.toggle('in', j === cur); });
     Array.prototype.forEach.call(dots.children, function(d, j){
       d.setAttribute('aria-current', j === cur ? 'true' : 'false');
       d.classList.remove('run');
@@ -1137,6 +1284,55 @@ document.addEventListener('click', function(e){
   a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(el.getAttribute('data-wa'));
   a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
 });
+
+
+/* ---------- Motion: split headings, staggered reveals, ticker, progress ---------- */
+(function(){
+  var html = document.documentElement;
+  /* ticker: duplicate the set so the loop is seamless */
+  var tt = document.getElementById('tickerTrack'); tt.appendChild(tt.firstElementChild.cloneNode(true));
+  /* scroll progress */
+  var bar = document.getElementById('progress'), tk = false;
+  function prog(){ tk = false; var h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0); }
+  addEventListener('scroll', function(){ if (!tk){ tk = true; requestAnimationFrame(prog); } }, {passive:true}); prog();
+  if (!html.classList.contains('motion')) return;
+  function split(el){
+    var i = 0;
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(p){
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var w = document.createElement('span'), s = document.createElement('span');
+            w.className = 'w'; s.textContent = p; s.style.setProperty('--i', i++); w.appendChild(s); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName === 'SUP') {
+          var w = document.createElement('span'), s = document.createElement('span');
+          w.className = 'w'; s.style.setProperty('--i', i++); n.parentNode.replaceChild(w, n); s.appendChild(n); w.appendChild(s);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(el);
+    el.classList.add('split');
+  }
+  document.querySelectorAll('.display, .sec-head h2, main .h2, .story-panel h3, .slide-text h2').forEach(split);
+  /* staggered reveals: each group's children come in one after another */
+  function mark(sel, stagger){
+    document.querySelectorAll(sel).forEach(function(el){
+      var k = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('rv'); if (stagger) el.style.setProperty('--d', Math.min(k, 6) * 80 + 'ms');
+    });
+  }
+  mark('.sec-head > p, .intro .lead, .intro .label, .story-panel > .label, .story-panel > p, .story-actions, .assistant .lead, .assistant .label, .band .lead, .band .label, .join, .chat-panel, .age-recs', false);
+  mark('.trust li, .age-card, .cat, .guide, .sup-list li, .branch, .checks li', true);
+  document.querySelectorAll('.story .media').forEach(function(m){ m.classList.add('rv-img'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('.rv, .rv-img, main .split').forEach(function(el){ if (!el.closest('.slide')) io.observe(el); });
+})();
 
 /* ---------- Header line once the page scrolls ---------- */
 (function(){
