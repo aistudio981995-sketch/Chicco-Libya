@@ -331,7 +331,8 @@ header.scrolled{box-shadow:0 1px 0 var(--line)}
 .sheet-grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0;grid-column:1/-1}
 .sheet-x{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:#fff}
 .sheet-media{aspect-ratio:4/3;margin:12px 16px 0;max-height:38svh}
-.sheet-body{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet-body{padding:20px 16px 0}
+.sheet-cta{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
 .sheet-cat{font-size:13px;color:var(--muted)}
 .sheet h2{font-size:26px;letter-spacing:-.02em;margin:2px 0 8px}
 .sheet-desc{color:var(--muted)}
@@ -349,7 +350,8 @@ header.scrolled{box-shadow:0 1px 0 var(--line)}
 .pick input:checked::before{scale:1}
 .pick label:has(input:checked){border-color:var(--navy-dark);background:#F8F9FC}
 .pick input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.sheet .btn-wa{width:100%;margin-top:20px}
+.sheet-cta{position:sticky;bottom:0;background:#fff;margin:20px -16px 0;padding:12px 16px 0;border-top:1px solid var(--line)}
+.sheet .btn-wa{width:100%}
 .sheet-note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 @media (min-width:900px){
   .sheet{margin:auto;max-width:920px;width:calc(100% - 64px);border-radius:var(--r-sheet);translate:0 0}
@@ -361,6 +363,7 @@ header.scrolled{box-shadow:0 1px 0 var(--line)}
   .sheet-body{padding:48px 40px 32px 16px}
   [dir=rtl] .sheet-body{padding:48px 16px 32px 40px}
   .sheet h2{font-size:32px}
+  .sheet-cta{position:static;margin:20px 0 0;padding:0;border:0}
 }
 
 /* ===== Assistant ===== */
@@ -769,8 +772,10 @@ footer{background:var(--navy-dark);color:#C9D0E8;padding:48px 0 96px;font-size:1
         <li><svg class="i"><use href="#i-pin"/></svg>Try it in store before you decide</li>
       </ul>
       <fieldset class="pick" id="sheetPick"><legend>Reserve at</legend></fieldset>
-      <a class="btn btn-wa" href="#" id="sheetGo" data-wa=""><svg class="i"><use href="#i-wa"/></svg>Reserve on WhatsApp</a>
-      <p class="sheet-note">Price and availability are confirmed on WhatsApp.</p>
+      <div class="sheet-cta">
+        <a class="btn btn-wa" href="#" id="sheetGo" data-wa=""><svg class="i"><use href="#i-wa"/></svg>Reserve on WhatsApp</a>
+        <p class="sheet-note">Price and availability are confirmed on WhatsApp.</p>
+      </div>
     </div>
   </div>
 </dialog>
@@ -998,7 +1003,7 @@ function renderProducts(list){
   prodGrid.innerHTML = list.map(function(p){
     return '<article class="prod"><div class="media">'+pic(p.id, 'Chicco '+p.n)+'</div>'+
       '<span class="cat-l">'+esc(p.c)+'</span><h3><button type="button" data-quick="'+p.id+'">'+esc(p.n)+'</button></h3><p class="d">'+esc(p.d)+'</p>'+
-      '<a class="reserve" href="#" data-wa="Hello, I\'d like to reserve the Chicco '+esc(p.n)+'. What is the price and is it available?">'+icon('wa')+'Reserve on WhatsApp</a></article>';
+      '<a class="reserve" href="#" data-wa="Hello, I\'d like to reserve the Chicco '+esc(p.n)+'. What is the price and is it available?" aria-label="Reserve the '+esc(p.n)+' on WhatsApp">'+icon('wa')+'Reserve</a></article>';
   }).join('');
   prodGrid.scrollLeft = 0;
   railBars();
