@@ -1,0 +1,24 @@
+<!-- Font test bar (ar-fonts.html only, added by tools/build-ar.py) -->
+<style>
+.ftest{position:fixed;inset-inline:0;bottom:0;z-index:60;background:#1A2A5E;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;box-shadow:0 -6px 20px rgba(16,22,48,.25)}
+.ftest b{font:700 13px/1 'Montserrat',sans-serif;white-space:nowrap;margin-inline-end:4px;opacity:.8}
+.ftest button{flex:none;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px/1 'Montserrat',sans-serif;cursor:pointer;min-height:36px}
+.ftest button[aria-pressed=true]{background:#fff;color:#1A2A5E;border-color:#fff}
+body{padding-bottom:60px}
+.contact-fab,.to-top{bottom:76px!important}
+</style>
+<div class="ftest" role="group" aria-label="Font test" dir="ltr"><b>Arabic font</b></div>
+<script>
+(function(){
+  var FONTS=__FONTS__, bar=document.querySelector('.ftest'), loaded={};
+  function pick(name){
+    var f=FONTS.filter(function(x){return x[0]===name})[0]||FONTS[0];
+    if(!loaded[f[0]]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[1]+'&display=swap';document.head.appendChild(l);loaded[f[0]]=1;}
+    document.documentElement.style.setProperty('--ar',"'"+f[0]+"'");
+    [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.textContent===f[0])});
+    try{history.replaceState(null,'','?font='+encodeURIComponent(f[0])+location.hash)}catch(e){}
+  }
+  FONTS.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=function(){pick(f[0])};bar.appendChild(b)});
+  pick(new URLSearchParams(location.search).get('font')||'Almarai');
+})();
+</script>
