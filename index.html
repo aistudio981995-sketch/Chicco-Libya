@@ -1180,6 +1180,51 @@ footer{background:#F6F1EA}
 @media (prefers-reduced-motion:reduce){
   .cloud-bottom::after,.cloud-top::before,.doodle{animation:none!important}
 }
+
+/* =====================================================================
+   Round 8 (2026-12-03): hero slides, eyebrow, age colours
+   ===================================================================== */
+/* Hero controls sit above the slide text layer, so arrows and dots can be clicked */
+.hero-ctrl{z-index:6}
+/* Eyebrow: slide number, a short rule, the category. No pill, no dot. */
+.slide-text .label,.slide .slide-text .label{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;display:inline-flex;align-items:center;gap:0;font-size:13px;font-weight:600;letter-spacing:.18em;color:#fff;margin-bottom:18px}
+.slide-text .label::before{content:none}
+.slide-text .label .no{font-weight:800;color:var(--sun);letter-spacing:.04em}
+.slide-text .label .no::after{content:"";display:inline-block;width:40px;height:2px;background:rgba(255,255,255,.7);margin:0 14px;vertical-align:middle;transform-origin:left center}
+[dir=rtl] .slide-text .label .no::after{transform-origin:right center}
+.motion .slide.in .slide-text .label .no::after{animation:ruleIn .9s .35s var(--ease) backwards}
+@keyframes ruleIn{from{transform:scaleX(0)}}
+@media (min-width:1024px){.slide-text .label,.slide .slide-text .label{font-size:14px}}
+
+/* Smoother desktop crossfade: the photo settles as the slide fades in */
+@media (min-width:1024px){
+  .slide{transition:opacity 1.1s cubic-bezier(.4,0,.2,1),visibility 1.1s}
+  .motion .hero .slide-bg img{transition:scale 8s cubic-bezier(.2,.6,.3,1),opacity 1.1s}
+}
+/* Phones: arrows too, around the dots */
+@media (max-width:1023px){
+  .hero-ctrl .arrow{display:inline-flex;width:40px;height:40px}
+  .hero-ctrl{gap:10px}
+}
+.dots .pill{width:22px}
+.dots button[aria-current="true"] .pill{width:44px}
+
+/* Shop by age: the picks panel takes the colour of the chosen age, with a pointer under the card */
+.age-card .media{background:var(--age,var(--soft));transition:outline-color .2s,translate .3s var(--ease)}
+@media (hover:hover){.age-card:hover .media{translate:0 -4px}}
+.age-recs{--tint:var(--pink);--tint-ink:#C92835;--x:12.5%;position:relative;background:var(--tint);transition:background-color .45s ease;margin-top:28px}
+.age-recs::before{content:"";position:absolute;top:-11px;inset-inline-start:calc(var(--x) - 13px);width:26px;height:26px;background:var(--tint);border-radius:6px;rotate:45deg;transition:inset-inline-start .5s cubic-bezier(.3,1.4,.5,1),background-color .45s ease}
+@media (max-width:1023px){.age-recs::before{display:none}}
+.age-recs .rec-head{display:flex;align-items:center;gap:12px;font-size:18px;text-transform:none;letter-spacing:0;font-weight:800;color:var(--ink);margin-bottom:12px}
+.age-recs .spark{width:36px;height:36px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--tint-ink)}
+@keyframes wiggle{0%,100%{rotate:0deg}10%{rotate:-14deg}20%{rotate:12deg}30%{rotate:0deg}}
+.motion .age-recs .spark{animation:wiggle 2.4s ease-in-out infinite}
+.age-recs .rec{background:#fff;border-radius:16px;padding:8px 12px;border:0}
+.age-recs .rec .i{color:var(--tint-ink)}
+.rec-row{gap:8px}
+@media (min-width:1024px){.rec-row{gap:12px}}
+.age-card[aria-pressed="true"] .t{color:var(--ink)}
+.age-card .t::after{color:var(--red)}
 </style>
 </head>
 <body>
@@ -1255,11 +1300,11 @@ footer{background:#F6F1EA}
 <!-- HERO -->
 <section class="hero cloud-bottom" id="hero" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides" id="slides">
-    <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 2">
+    <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 4">
       <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087097310000_000_00_08709743125102301_1280x1280.jpg" alt="Parents out for a walk with the Chicco Seety 2 stroller" width="1280" height="1280" fetchpriority="high" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label">Travel system</span>
+          <span class="label"><span class="no num">01</span>Travel system</span>
           <h2>Seety 2 Trio</h2>
           <p>Stroller, carrycot and car seat in one system, from the first ride home.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="trio">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Seety 2 Trio. Which branch has it?">Reserve on WhatsApp</a></div>
@@ -1267,14 +1312,38 @@ footer{background:#F6F1EA}
         </div>
       </div>
     </div>
-    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
       <div class="slide-bg"><img src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw0a06791f/site/16-Chi%20Siamo/Homepage/GLOBAL%20GALLERY_bedroom_801.png" alt="Father resting beside his baby in a Chicco Next2Me crib" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label">Safe sleep</span>
+          <span class="label"><span class="no num">02</span>Safe sleep</span>
           <h2>Next2Me<sup>®</sup> Magic Evo</h2>
           <p>The bedside crib that attaches to your bed, so night feeds are easier.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="next2me">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Next2Me Magic Evo. Which branch has it?">Reserve on WhatsApp</a></div>
+          <p class="hero-note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Official distributor · Pay when you collect</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624073108_1280x1280.jpg" alt="Parent settling a baby into a Chicco car seat" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
+      <div class="wrap">
+        <div class="slide-text">
+          <span class="label"><span class="no num">03</span>Car seats</span>
+          <h2>Seat105 i-Size</h2>
+          <p>One seat from 40 to 105 cm. Bring your car and we'll fit it with you.</p>
+          <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="seat105">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like help choosing and fitting a car seat.">Book a fitting</a></div>
+          <p class="hero-note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Official distributor · Fitting help in every branch</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <div class="slide-bg"><img src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw9b621ea2/site/01-Homepage/Main%20Banner/012797_000_260924_01-855x535px.jpg" alt="A family playing with Chicco toys at the table" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
+      <div class="wrap">
+        <div class="slide-text">
+          <span class="label"><span class="no num">04</span>Toys</span>
+          <h2>Play that grows with them</h2>
+          <p>Chicco toys designed with educators for every stage, from the first months.</p>
+          <div class="hero-cta"><button class="btn btn-red" type="button" data-go-cat="Toys">See the toys</button><a class="hero-link" href="#" data-wa="Hello, I'm looking for a Chicco toy. Can you suggest one for my child's age?">Ask our team</a></div>
           <p class="hero-note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Official distributor · Pay when you collect</p>
         </div>
       </div>
@@ -1355,7 +1424,7 @@ footer{background:#F6F1EA}
   <h2 class="sr" id="adviceTitle">Help choosing</h2>
   <div class="wrap">
     <article class="story" id="help-carseat">
-      <div class="media"><img class="ph-cover" src="https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624073108_1280x1280.jpg" alt="Parent settling a baby into a Chicco car seat" loading="lazy" decoding="async" onerror="photoFail(this)"></div>
+      <div class="media"><img class="ph-cover" src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw4dabe814/site/13-Consigli/Articoli/Viaggiare/Trasportare%20neonato%20in%20macchina/come_trasportare_un_neonato_in_auto%20(1).jpg" alt="Mother beside her baby asleep in a Chicco car seat" loading="lazy" decoding="async" onerror="photoFail(this)"></div>
       <div class="story-panel">
         <span class="label">Car seat fitting</span>
         <h3>Bring your car. We'll fit the seat with you.</h3>
@@ -1655,22 +1724,25 @@ document.addEventListener('click', function(e){
 
 /* ---------- Shop by age ---------- */
 var ages = [
-  {t:'0–6 months', s:'newborn', recs:[['Newborn strollers','trio'],['Infant car seats','kory'],['Bedside cribs','next2me'],['Bottles & soothers','bottle']]},
-  {t:'6–12 months', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
-  {t:'1–3 years', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
-  {t:'3 years +', s:'travel', recs:[['Car seats to 105 cm','seat105'],['Learning toys','playbar'],['Everyday strollers','goody'],['Bath & care','bath']]}
+  {t:'0–6 months', bg:'var(--pink)', ink:'#C92835', s:'newborn', recs:[['Newborn strollers','trio'],['Infant car seats','kory'],['Bedside cribs','next2me'],['Bottles & soothers','bottle']]},
+  {t:'6–12 months', bg:'var(--mint)', ink:'#1A7F4B', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
+  {t:'1–3 years', bg:'var(--peach)', ink:'#B4541A', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
+  {t:'3 years +', bg:'var(--lilac)', ink:'#5B3FB0', s:'travel', recs:[['Car seats to 105 cm','seat105'],['Learning toys','playbar'],['Everyday strollers','goody'],['Bath & care','bath']]}
 ];
 var ageGrid = document.getElementById('ageGrid'), ageRecs = document.getElementById('ageRecs');
 ages.forEach(function(g, i){
   var b = document.createElement('button');
-  b.type = 'button'; b.className = 'age-card';
+  b.type = 'button'; b.className = 'age-card'; b.style.setProperty('--age', g.bg);
   b.innerHTML = '<span class="media">'+scene(g.s, '')+'</span><span class="t">'+esc(g.t)+'</span>';
   b.addEventListener('click', function(){ morph(function(){ pickAge(i); }); });
   ageGrid.appendChild(b);
 });
 function pickAge(i){
   Array.prototype.forEach.call(ageGrid.children, function(c, j){ c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-  ageRecs.innerHTML = '<div class="rec-head">Where to start at '+esc(ages[i].t)+'</div><div class="rec-row">' + ages[i].recs.map(function(r){
+  ageRecs.style.setProperty('--tint', ages[i].bg);
+  ageRecs.style.setProperty('--tint-ink', ages[i].ink);
+  ageRecs.style.setProperty('--x', (12.5 + i * 25) + '%');
+  ageRecs.innerHTML = '<div class="rec-head"><span class="spark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></span>Perfect for '+esc(ages[i].t)+'</div><div class="rec-row">' + ages[i].recs.map(function(r){
     var p = product(r[1]);
     return '<button class="rec" type="button" data-quick="'+p.id+'"><span class="media">'+pic(p.id, '')+'</span><span><b>'+esc(r[0])+'</b><small>'+esc(p.n)+'</small></span>'+icon('chev','i-dir')+'</button>';
   }).join('') + '</div>';
@@ -1745,6 +1817,12 @@ catGrid.addEventListener('click', function(e){
   var c = cats[+b.getAttribute('data-cat')];
   var hits = products.filter(function(p){ return p.c === c[2]; });
   showFiltered('Showing <b>'+esc(c[0].toLowerCase())+'</b>', hits);
+});
+
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go-cat]'); if (!g) return;
+  var i = cats.findIndex(function(c){ return c[0] === g.getAttribute('data-go-cat'); });
+  if (i > -1) catGrid.querySelector('[data-cat="'+i+'"]').click();
 });
 
 /* ---------- Search ---------- */
