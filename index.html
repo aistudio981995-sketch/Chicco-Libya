@@ -1288,6 +1288,21 @@ footer{background:#F6F1EA}
 .motion .how.seen .track li{opacity:1;translate:0 0}
 .motion .how.seen .track li:nth-child(2){transition-delay:.15s}
 .motion .how.seen .track li:nth-child(3){transition-delay:.3s}
+
+/* Round 9b: Shop by age cards read as four clear age groups. Each card is filled with its
+   age colour, the age is the biggest thing on it, and the chosen one gets a ring in its colour. */
+.age-card{position:relative;display:flex;flex-direction:column;background:var(--age,var(--soft));border-radius:var(--r-card);padding:8px 8px 16px;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s,translate .3s var(--ease),box-shadow .3s}
+.age-card .media{border-radius:18px;outline:0;background:rgba(255,255,255,.5)}
+.age-card[aria-pressed="true"]{outline-color:var(--age-ink)}
+.age-card[aria-pressed="true"] .media{outline:0}
+.age-card .t,.age-card[aria-pressed="true"] .t{display:block;text-align:start;padding:14px 8px 0;margin:0;box-shadow:none;color:var(--ink)}
+.age-card .k{display:block;font-size:13px;font-weight:700;color:var(--age-ink);margin-bottom:2px}
+.age-card .n{display:block;font-size:clamp(28px,1.6vw + 18px,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.age-card .n small{font-size:.45em;font-weight:700;letter-spacing:0;color:var(--ink)}
+.age-card .t::after{content:"See what fits \2192";display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--age-ink)}
+.age-card[aria-pressed="true"] .t::after{content:"Showing below \2193"}
+@media (hover:hover){.age-card:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(30,37,71,.10)}.age-card:hover .media{translate:none}}
+.age-card:focus-visible{outline-color:var(--focus)}
 </style>
 </head>
 <body>
@@ -1782,16 +1797,17 @@ document.addEventListener('click', function(e){
 
 /* ---------- Shop by age ---------- */
 var ages = [
-  {t:'0–6 months', bg:'var(--pink)', ink:'#C92835', s:'newborn', recs:[['Newborn strollers','trio'],['Infant car seats','kory'],['Bedside cribs','next2me'],['Bottles & soothers','bottle']]},
-  {t:'6–12 months', bg:'var(--mint)', ink:'#1A7F4B', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
-  {t:'1–3 years', bg:'var(--peach)', ink:'#B4541A', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
-  {t:'3 years +', bg:'var(--lilac)', ink:'#5B3FB0', s:'travel', recs:[['Car seats to 105 cm','seat105'],['Learning toys','playbar'],['Everyday strollers','goody'],['Bath & care','bath']]}
+  {t:'0–6 months', n:'0–6', u:'months', k:'Newborn', bg:'var(--pink)', ink:'#C92835', s:'newborn', recs:[['Newborn strollers','trio'],['Infant car seats','kory'],['Bedside cribs','next2me'],['Bottles & soothers','bottle']]},
+  {t:'6–12 months', n:'6–12', u:'months', k:'Baby', bg:'var(--mint)', ink:'#1A7F4B', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
+  {t:'1–3 years', n:'1–3', u:'years', k:'Toddler', bg:'var(--peach)', ink:'#B4541A', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
+  {t:'3 years +', n:'3+', u:'years', k:'Child', bg:'var(--lilac)', ink:'#5B3FB0', s:'travel', recs:[['Car seats to 105 cm','seat105'],['Learning toys','playbar'],['Everyday strollers','goody'],['Bath & care','bath']]}
 ];
 var ageGrid = document.getElementById('ageGrid'), ageRecs = document.getElementById('ageRecs');
 ages.forEach(function(g, i){
   var b = document.createElement('button');
-  b.type = 'button'; b.className = 'age-card'; b.style.setProperty('--age', g.bg);
-  b.innerHTML = '<span class="media">'+scene(g.s, '')+'</span><span class="t">'+esc(g.t)+'</span>';
+  b.type = 'button'; b.className = 'age-card'; b.style.setProperty('--age', g.bg); b.style.setProperty('--age-ink', g.ink);
+  b.setAttribute('aria-label', g.t + ', ' + g.k.toLowerCase() + ': see what fits');
+  b.innerHTML = '<span class="media">'+scene(g.s, '')+'</span><span class="t"><span class="k">'+esc(g.k)+'</span><span class="n num">'+esc(g.n)+' <small>'+esc(g.u)+'</small></span></span>';
   b.addEventListener('click', function(){ morph(function(){ pickAge(i); }); });
   ageGrid.appendChild(b);
 });
