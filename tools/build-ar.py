@@ -36,7 +36,7 @@ rep('<title>Chicco Libya | Official Chicco website for Libya (concept)</title>',
 rep('content="Concept homepage for Chicco in Libya: genuine baby products, WhatsApp reservations and branches in Tripoli and Benghazi."',
     'content="نسخة تجريبية من موقع شيكو في ليبيا: منتجات أطفال أصلية، حجز عبر واتساب، وفروع في طرابلس وبنغازي."')
 rep('<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700&display=swap&text=%D9%84%D9%8A%D8%A8%D9%8A%D8%A7%D8%B9%D8%B1%D8%A8%D9%8A" rel="stylesheet">',
-    '<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">')
+    '<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">')
 for t in ['Seety 2 Trio', 'Next2Me<sup>®</sup> Magic Evo', 'Seat105 i-Size']:
     rep(f'<h2>{t}</h2>', f'<h2 lang="en">{t}</h2>')
 
@@ -267,9 +267,9 @@ rep("showToast('Preview: this will open WhatsApp once the branch number is added
 AR_CSS = r'''
 /* =====================================================================
    Arabic layer (ar.html only, written by tools/build-ar.py)
-   Tajawal for Arabic, Montserrat kept for Latin product names.
+   Almarai for Arabic (Mohamed's choice after the font test), Montserrat kept for Latin product names.
    ===================================================================== */
-:root{--ar:'Tajawal';--font:var(--ar),'Montserrat',Tahoma,sans-serif}
+:root{--ar:'Almarai';--font:var(--ar),'Montserrat',Tahoma,sans-serif}
 html[lang=ar] body{line-height:1.75}
 /* No capitals or letter-spacing in Arabic: they break the joined script */
 html[lang=ar] *,html[lang=ar] *::before,html[lang=ar] *::after{letter-spacing:0!important}
@@ -287,7 +287,7 @@ html[lang=ar] .hero .slide .slide-text p{line-height:1.7}
 html[lang=ar] .prod h3,html[lang=ar] .rec small,html[lang=ar] #sheetTitle{font-family:'Montserrat',Tahoma,sans-serif}
 html[lang=ar] [lang=en],html[lang=ar] [lang=it]{font-family:'Montserrat',Tahoma,sans-serif}
 html[lang=ar] .num{font-family:'Montserrat',Tahoma,sans-serif}
-/* Buttons and small labels: Tajawal reads best a touch larger and bolder */
+/* Buttons and small labels: Arabic reads best a touch larger and bolder */
 html[lang=ar] .btn,html[lang=ar] .reserve,html[lang=ar] .hero-link{font-size:15px;font-weight:700}
 html[lang=ar] .link,html[lang=ar] .head-link{font-size:15px}
 html[lang=ar] .cat-l,html[lang=ar] .city,html[lang=ar] .sheet-cat,html[lang=ar] .label{font-size:13px;font-weight:700}

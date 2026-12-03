@@ -19,6 +19,6 @@ body{padding-bottom:60px}
     try{history.replaceState(null,'','?font='+encodeURIComponent(f[0])+location.hash)}catch(e){}
   }
   FONTS.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=function(){pick(f[0])};bar.appendChild(b)});
-  pick(new URLSearchParams(location.search).get('font')||'Tajawal');
+  pick(new URLSearchParams(location.search).get('font')||'Almarai');
 })();
 </script>
