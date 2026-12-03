@@ -172,7 +172,7 @@ rep('rel="noopener">Artsana Group</a>', 'rel="noopener">مجموعة Artsana</a>
 rep('<h4>Visit</h4><a class="fl" href="#branches">Venice Street, Benghazi</a><a class="fl" href="#branches">Jaraba Street, Tripoli</a><a class="fl" href="#branches">Hay Al-Andalus, Tripoli</a><a class="fl" href="tel:+218910700042">Benghazi <span class="num">091-0700042</span></a><a class="fl" href="tel:+218914776992">Tripoli <span class="num">091-4776992</span></a>',
     '<h4>زورونا</h4><a class="fl" href="#branches">شارع فينيسيا، بنغازي</a><a class="fl" href="#branches">شارع جرابة، طرابلس</a><a class="fl" href="#branches">حي الأندلس، طرابلس</a><a class="fl" href="tel:+218910700042">بنغازي <span class="num">091-0700042</span></a><a class="fl" href="tel:+218914776992">طرابلس <span class="num">091-4776992</span></a>')
 rep('<span>Concept preview prepared for Chicco Libya.</span><span>Chicco is a trademark of Artsana S.p.A.</span>',
-    '<span>نسخة تجريبية أُعدّت لشيكو ليبيا.</span><span>شيكو علامة تجارية لشركة <span lang="it">Artsana S.p.A.</span></span>')
+    '<span>نسخة تجريبية أُعدّت لشيكو ليبيا.</span><span>شيكو علامة تجارية لشركة <bdi lang="it">Artsana S.p.A.</bdi></span>')
 rep('data-wa="Hello Chicco Libya, I have a question." aria-label="Chat with us on WhatsApp"><svg class="i"><use href="#i-wa"/></svg><span>Chat with us</span>',
     'data-wa="مرحبًا شيكو ليبيا، لديّ سؤال." aria-label="تحدّث معنا عبر واتساب"><svg class="i"><use href="#i-wa"/></svg><span>تحدّث معنا</span>')
 rep('aria-label="Back to top"', 'aria-label="العودة إلى الأعلى"')
