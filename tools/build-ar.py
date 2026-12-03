@@ -269,7 +269,7 @@ AR_CSS = r'''
    Arabic layer (ar.html only, written by tools/build-ar.py)
    Tajawal for Arabic, Montserrat kept for Latin product names.
    ===================================================================== */
-:root{--font:'Tajawal','Montserrat',Tahoma,sans-serif}
+:root{--ar:'Tajawal';--font:var(--ar),'Montserrat',Tahoma,sans-serif}
 html[lang=ar] body{line-height:1.75}
 /* No capitals or letter-spacing in Arabic: they break the joined script */
 html[lang=ar] *,html[lang=ar] *::before,html[lang=ar] *::after{letter-spacing:0!important}
@@ -298,13 +298,13 @@ html[lang=ar] .concept{font-size:13px}
 /* Lockup: Arabic name first, Latin under it */
 html[lang=ar] .logo .loc [lang=en]{font:700 12px/1.2 'Montserrat',sans-serif}
 @media (min-width:1024px){html[lang=ar] .logo .loc [lang=en]{font-size:14px}}
-html[lang=ar] .logo .loc{font-family:'Tajawal',sans-serif;font-weight:800;font-size:15px;line-height:1.1}
+html[lang=ar] .logo .loc{font-family:var(--ar),sans-serif;font-weight:800;font-size:15px;line-height:1.1}
 @media (min-width:1024px){html[lang=ar] .logo .loc{font-size:18px}}
 html[lang=ar] .lang{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600}
 /* Age cards: Arabic cue text, arrows pointing the reading way */
 html[lang=ar] .age-card .t::after{content:"شاهد ما يناسبه \2190"}
 html[lang=ar] .age-card[aria-pressed="true"] .t::after{content:"معروض بالأسفل \2193"}
-html[lang=ar] .age-card .n small{font-family:'Tajawal',sans-serif;font-size:.5em}
+html[lang=ar] .age-card .n small{font-family:var(--ar),sans-serif;font-size:.5em}
 html[lang=ar] .age-card .n{font-family:'Montserrat',sans-serif}
 /* Phone numbers and digits stay left to right */
 html[lang=ar] .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
@@ -324,3 +324,21 @@ if leftovers:
 
 (ROOT / 'ar.html').write_text(s, encoding='utf-8')
 print('ar.html written,', len(s), 'chars')
+
+# ---------------------------------------------------------------- font test page: ar-fonts.html is the same page plus a font switcher bar
+import json
+FONTS = [
+    ('Tajawal', 'Tajawal:wght@400;500;700;800'),
+    ('Almarai', 'Almarai:wght@400;700;800'),
+    ('IBM Plex Sans Arabic', 'IBM+Plex+Sans+Arabic:wght@400;500;700'),
+    ('Readex Pro', 'Readex+Pro:wght@400;500;700'),
+    ('Rubik', 'Rubik:wght@400;500;700;800'),
+    ('Alexandria', 'Alexandria:wght@400;500;700;800'),
+    ('Baloo Bhaijaan 2', 'Baloo+Bhaijaan+2:wght@400;500;700;800'),
+]
+FT_UI = (ROOT / 'tools' / 'font-test.html').read_text(encoding='utf-8').replace('__FONTS__', json.dumps(FONTS))
+t = s.replace('<title>', '<title>Font test: ', 1)
+i = t.rfind('</body>')
+t = t[:i] + FT_UI + t[i:]
+(ROOT / 'ar-fonts.html').write_text(t, encoding='utf-8')
+print('ar-fonts.html written')
