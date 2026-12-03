@@ -290,7 +290,10 @@ html[lang=ar] .num{font-family:'Montserrat',Tahoma,sans-serif}
 /* Buttons and small labels: Arabic reads best a touch larger and bolder */
 html[lang=ar] .btn,html[lang=ar] .reserve,html[lang=ar] .hero-link{font-size:15px;font-weight:700}
 html[lang=ar] .link,html[lang=ar] .head-link{font-size:15px}
-html[lang=ar] .cat-l,html[lang=ar] .city,html[lang=ar] .sheet-cat,html[lang=ar] .label{font-size:13px;font-weight:700}
+html[lang=ar] .cat-l,html[lang=ar] .city,html[lang=ar] .sheet-cat,html[lang=ar] .label{font-size:14px;font-weight:700}
+/* Arabic script needs a higher small-text floor than Latin: nothing under 14px except tags */
+html[lang=ar] .join-note,html[lang=ar] .pick label small,html[lang=ar] .pick legend,html[lang=ar] .rec-head,html[lang=ar] .cat span,html[lang=ar] .age-card .t::after,html[lang=ar] .tbc,html[lang=ar] .hero-note,html[lang=ar] .btn-sm,html[lang=ar] .prod .reserve{font-size:14px}
+html[lang=ar] .tag-soon,html[lang=ar] .concept{font-size:13px}
 html[lang=ar] .nav a{font-size:16px}
 @media (min-width:1024px) and (max-width:1279px){html[lang=ar] .nav a{font-size:15px}}
 html[lang=ar] .tab{font-size:16px}
