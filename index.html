@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Montserrat: the typeface of the official Chicco websites (chicco.it, chicco.ae) -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700&display=swap&text=%D9%84%D9%8A%D8%A8%D9%8A%D8%A7%D8%B9%D8%B1%D8%A8%D9%8A" rel="stylesheet">
 <script>
 /* A photo that fails shows a quiet neutral tile with the logo, never clip art. */
 function noPhoto(){ return '<img class="ph-none" src="logo.svg" alt="">'; }
@@ -1353,6 +1354,14 @@ header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
 .how .how-cta{position:relative;z-index:4}
 @media (max-width:1023px){.age-row{padding-block:14px 30px;margin-block:-10px -26px}}
 @media (max-width:1023px){footer .foot-bottom{padding-bottom:84px}}
+
+/* Round 12: "Chicco | Libya ليبيا" lockup, as on official Chicco country sites */
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo .loc{display:flex;flex-direction:column;justify-content:center;gap:1px;margin-inline-start:10px;padding-inline-start:10px;border-inline-start:1.5px solid rgba(38,59,131,.28);color:var(--brand);font:700 13px/1.15 var(--font);letter-spacing:.01em;white-space:nowrap}
+.logo .loc [lang=ar]{font-family:Almarai,'Geeza Pro','Noto Kufi Arabic',Tahoma,sans-serif;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:0}
+@media (min-width:1024px){.logo .loc{margin-inline-start:14px;padding-inline-start:14px;font-size:16px;gap:2px}.logo .loc [lang=ar]{font-size:16px}}
+.lang{font-family:var(--font),Almarai,sans-serif}
+@media (min-width:1024px) and (max-width:1279px){.head{gap:20px}.nav{gap:16px}.nav a{font-size:14px}.head-search{min-width:0;flex:1 1 180px}.head-search .search,.head-search input{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -1388,7 +1397,7 @@ header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
 
 <header id="siteHeader">
   <div class="wrap head">
-    <a class="logo" href="#top"><img src="logo.svg" alt="Chicco Libya home" width="62" height="34"></a>
+    <a class="logo" href="#top"><img src="logo.svg" alt="Chicco Libya home" width="62" height="34"><span class="loc" aria-hidden="true"><span>Libya</span><span lang="ar">ليبيا</span></span></a>
     <nav class="nav-wrap" id="navWrap" aria-label="Main">
       <ul class="nav">
         <li><a href="#categories">Shop<svg class="i i-dir"><use href="#i-chev"/></svg></a></li>
@@ -1401,7 +1410,7 @@ header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
     <form class="head-search" role="search" data-search>
       <div class="search">
         <label class="sr" for="q2">Search products</label>
-        <input id="q2" type="search" placeholder="What are you looking for?" autocomplete="off" enterkeyhint="search">
+        <input id="q2" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
         <button type="submit" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
       </div>
     </form>
