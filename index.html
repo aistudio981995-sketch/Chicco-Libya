@@ -1225,6 +1225,66 @@ footer{background:#F6F1EA}
 @media (min-width:1024px){.rec-row{gap:12px}}
 .age-card[aria-pressed="true"] .t{color:var(--ink)}
 .age-card .t::after{color:var(--red)}
+
+/* =====================================================================
+   Round 9 (2026-12-03): hero spacing, plain eyebrow, controls under the text,
+   how-reserving-works as a simple tracked list
+   ===================================================================== */
+/* Eyebrow: the product type in plain words, sentence case. No numbers, rules or tracking. */
+.hero .slide .slide-text .label{display:block;font:600 15px/1.3 var(--font);letter-spacing:0;text-transform:none;color:var(--sky);margin:0 0 12px;padding:0;background:none}
+.hero .slide .slide-text .label::before,.hero .slide .slide-text .label::after{content:none}
+/* One spacing rhythm inside the hero text: 12 / 16 / 24 / 24 on phones, 16 / 20 / 32 / 28 on desktop */
+.hero{--ctrl-b:44px;--ctrl-gap:28px}
+.hero .slide>.wrap{justify-content:flex-end;padding-top:clamp(40px,8vh,96px);padding-bottom:calc(var(--ctrl-b) + 40px + var(--ctrl-gap))}
+.hero .slide .slide-text{padding:0;justify-content:flex-end}
+.hero .slide .slide-text h2{margin:0 0 16px}
+.hero .slide .slide-text p{margin:0 0 24px}
+.hero .slide .slide-text .hero-cta{margin:0}
+.hero .slide .slide-text .hero-note{margin:24px 0 0;font-size:13px;color:rgba(255,255,255,.8)}
+.hero .slide .slide-text .hero-note .i{width:16px;height:16px}
+/* Controls sit right under the text block, lined up with it, so they are seen with it */
+.hero .hero-ctrl{bottom:var(--ctrl-b);inset-inline:0;max-width:1200px;margin-inline:auto;padding-inline:var(--gutter);box-sizing:border-box;justify-content:flex-start}
+@media (min-width:1280px){.hero .hero-ctrl{max-width:1360px}}
+@media (min-width:1024px){
+  .hero{--ctrl-b:52px;--ctrl-gap:36px}
+  .hero .slide .slide-text .label{font-size:17px;margin-bottom:16px}
+  .hero .slide .slide-text h2{margin-bottom:20px;font-size:clamp(44px,min(5vw + 16px,8.4vh),88px);max-width:14ch}
+  .hero .slide .slide-text p{font-size:clamp(17px,2.4vh,20px)}
+  .hero .slide>.wrap{padding-top:clamp(32px,6vh,96px)}
+  .hero .slide .slide-text p{margin-bottom:32px}
+  .hero .slide .slide-text .hero-note{margin-top:28px;font-size:14px}
+}
+.motion .slide.in .slide-text>:nth-child(5){transition-delay:.7s}
+
+/* How reserving works: copy on one side, a tracked list on the other (like an order tracker) */
+.how .wrap.how-grid{display:grid;gap:32px;align-items:center;text-align:start}
+.how .how-copy .label{font:600 15px/1.3 var(--font);letter-spacing:0;text-transform:none;color:var(--red)}
+/* Phones: the steps come before the button */
+@media (max-width:899px){
+  .how .wrap.how-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .how .how-copy{display:contents}
+  .how .track{order:1;margin-top:28px}
+  .how .how-copy .how-cta{order:2;align-self:flex-start;margin-top:24px}
+}
+.how .how-copy h1{margin:10px 0 0;max-width:16ch}
+.how .how-copy h1::after{margin-inline:0 auto}
+.how .how-copy .lead{margin:16px 0 0;max-width:46ch}
+.how .how-copy .how-cta{margin-top:28px}
+@media (min-width:900px){.how .wrap.how-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}}
+.track{list-style:none;margin:0;padding:8px 20px;background:#fff;border-radius:var(--r-card);box-shadow:0 1px 0 rgba(30,37,71,.04),0 18px 40px -24px rgba(30,37,71,.18)}
+@media (min-width:900px){.track{padding:12px 32px}}
+.track li{position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px 0}
+.track .ic{flex:none;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.track .ic .i{width:22px;height:22px}
+.track .is-wa .ic{background:var(--wa);border-color:var(--wa);color:#fff}
+.track li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:21px;top:68px;bottom:-16px;border-inline-start:2px dashed #C3CDE6}
+.track b{display:block;font-size:17px;line-height:1.3;font-weight:700;color:var(--ink);padding-top:10px}
+.track span:not(.ic){display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
+.motion .how.seen .how-copy h1::after{width:48px}
+.motion .track li{opacity:0;translate:0 12px;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.motion .how.seen .track li{opacity:1;translate:0 0}
+.motion .how.seen .track li:nth-child(2){transition-delay:.15s}
+.motion .how.seen .track li:nth-child(3){transition-delay:.3s}
 </style>
 </head>
 <body>
@@ -1304,7 +1364,7 @@ footer{background:#F6F1EA}
       <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087097310000_000_00_08709743125102301_1280x1280.jpg" alt="Parents out for a walk with the Chicco Seety 2 stroller" width="1280" height="1280" fetchpriority="high" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label"><span class="no num">01</span>Travel system</span>
+          <span class="label">Travel system</span>
           <h2>Seety 2 Trio</h2>
           <p>Stroller, carrycot and car seat in one system, from the first ride home.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="trio">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Seety 2 Trio. Which branch has it?">Reserve on WhatsApp</a></div>
@@ -1316,7 +1376,7 @@ footer{background:#F6F1EA}
       <div class="slide-bg"><img src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw0a06791f/site/16-Chi%20Siamo/Homepage/GLOBAL%20GALLERY_bedroom_801.png" alt="Father resting beside his baby in a Chicco Next2Me crib" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label"><span class="no num">02</span>Safe sleep</span>
+          <span class="label">Bedside crib</span>
           <h2>Next2Me<sup>®</sup> Magic Evo</h2>
           <p>The bedside crib that attaches to your bed, so night feeds are easier.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="next2me">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like to reserve the Chicco Next2Me Magic Evo. Which branch has it?">Reserve on WhatsApp</a></div>
@@ -1328,7 +1388,7 @@ footer{background:#F6F1EA}
       <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087114260000_000_00_08711442624073108_1280x1280.jpg" alt="Parent settling a baby into a Chicco car seat" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label"><span class="no num">03</span>Car seats</span>
+          <span class="label">Car seat</span>
           <h2>Seat105 i-Size</h2>
           <p>One seat from 40 to 105 cm. Bring your car and we'll fit it with you.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-quick="seat105">Discover</button><a class="hero-link" href="#" data-wa="Hello, I'd like help choosing and fitting a car seat.">Book a fitting</a></div>
@@ -1340,7 +1400,7 @@ footer{background:#F6F1EA}
       <div class="slide-bg"><img src="https://www.chicco.it/on/demandware.static/-/Sites-Chicco-Italy-Library/it_IT/dw9b621ea2/site/01-Homepage/Main%20Banner/012797_000_260924_01-855x535px.jpg" alt="A family playing with Chicco toys at the table" loading="lazy" decoding="async" onerror="heroFail(this)"></div>
       <div class="wrap">
         <div class="slide-text">
-          <span class="label"><span class="no num">04</span>Toys</span>
+          <span class="label">Toys</span>
           <h2>Play that grows with them</h2>
           <p>Chicco toys designed with educators for every stage, from the first months.</p>
           <div class="hero-cta"><button class="btn btn-red" type="button" data-go-cat="Toys">See the toys</button><a class="hero-link" href="#" data-wa="Hello, I'm looking for a Chicco toy. Can you suggest one for my child's age?">Ask our team</a></div>
@@ -1386,23 +1446,18 @@ footer{background:#F6F1EA}
 
 <!-- HOW IT WORKS: the official home, and how reserving works -->
 <section class="sec intro how cloud-top cloud-bottom" id="how">
-  <div class="doodles" aria-hidden="true">
-    <svg class="doodle d-sun" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="12" fill="none" stroke="#FFC94D" stroke-width="4"/><g stroke="#FFC94D" stroke-width="4" stroke-linecap="round"><path d="M30 4v8M30 48v8M4 30h8M48 30h8"/></g></svg>
-    <svg class="doodle d-cloud" width="64" height="44" viewBox="0 0 56 44"><path d="M14 40a10 10 0 0 1 0-20 14 14 0 0 1 26-4 11 11 0 0 1 4 24z" fill="#7FCDE6"/></svg>
-    <svg class="doodle d-star" width="34" height="34" viewBox="0 0 34 34"><path d="M17 2l3.6 10.4L31 17l-10.4 3.6L17 31l-3.6-10.4L3 17l10.4-4.6z" fill="#E33340" opacity=".8"/></svg>
-  </div>
-  <div class="wrap">
-    <div>
+  <div class="wrap how-grid">
+    <div class="how-copy">
       <span class="label">Italian baby care since 1958</span>
       <h1 class="display">The official home of <em>Chicco</em> in Libya</h1>
+      <p class="lead">Every product in our branches comes from the official distributor. There's no checkout and no card online. Here's how reserving works.</p>
+      <a class="btn btn-wa how-cta" href="#" data-wa="Hello, I'd like to reserve a Chicco product. Can you help me?"><svg class="i"><use href="#i-wa"/></svg>Start on WhatsApp</a>
     </div>
-    <p class="lead">Every product in our branches comes from the official distributor. No checkout, no card online: this is how it works.</p>
-    <ol class="steps">
-      <li><span class="n num">1</span><div><b>Choose</b><span>Browse the range here, or try it in a branch in Benghazi or Tripoli.</span></div></li>
-      <li><span class="n num">2</span><div><b>Reserve on WhatsApp</b><span>Pick your branch. Our team confirms the price and stock with you.</span></div></li>
-      <li><span class="n num">3</span><div><b>Pay and collect</b><span>Pay in the branch when you collect. We help you fit car seats.</span></div></li>
+    <ol class="track" aria-label="How reserving works">
+      <li><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span><div><b>Choose</b><span>Browse the range here, or see it in a branch in Benghazi or Tripoli.</span></div></li>
+      <li class="is-wa"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-wa"/></svg></span><div><b>Reserve on WhatsApp</b><span>Tell us your branch. Our team confirms the price and stock with you.</span></div></li>
+      <li><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-bag"/></svg></span><div><b>Pay and collect</b><span>Pay in the branch when you collect. We help you fit car seats.</span></div></li>
     </ol>
-    <a class="btn btn-wa how-cta" href="#" data-wa="Hello, I'd like to reserve a Chicco product. Can you help me?"><svg class="i"><use href="#i-wa"/></svg>Start on WhatsApp</a>
   </div>
 </section>
 
