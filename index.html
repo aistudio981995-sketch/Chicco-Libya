@@ -1303,6 +1303,45 @@ footer{background:#F6F1EA}
 .age-card[aria-pressed="true"] .t::after{content:"Showing below \2193"}
 @media (hover:hover){.age-card:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(30,37,71,.10)}.age-card:hover .media{translate:none}}
 .age-card:focus-visible{outline-color:var(--focus)}
+
+/* =====================================================================
+   Round 10 (2026-12-03): mobile pass from a full phone audit (360, 390, 430px)
+   ===================================================================== */
+/* Toasts show above the quick view, over its pinned Reserve bar */
+.sheet #toast{position:fixed;bottom:96px;inset-inline:16px;left:auto;transform:none;max-width:none}
+/* Quick view: the close button stays in reach while the sheet scrolls */
+.sheet .sheet-in{display:block}
+.sheet .sheet-x{position:sticky;top:8px;display:flex;margin-block:-4px -44px;margin-inline:auto 12px;box-shadow:0 1px 6px rgba(16,22,48,.15)}
+@media (min-width:900px){.sheet .sheet-in{display:grid}.sheet .sheet-x{position:absolute;top:12px;inset-inline-end:12px;margin:0}}
+/* Quick view branches as full rows on phones, so names never break */
+@media (max-width:419px){
+  .sheet .pick{grid-template-columns:1fr}
+  .sheet .pick label,.sheet .pick label+label{min-height:48px;align-items:center;padding:0 14px;font-size:15px}
+  .sheet .pick label>span{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:8px}
+  .sheet .pick label small{font-size:13px;margin:0}
+}
+/* Rails start on the gutter and every card is ready before it is swiped in */
+@media (max-width:899px){.motion .rail>.rv,.motion .cat-grid>.rv,.motion .branch-grid>.rv{opacity:1;translate:none;scale:1}}
+/* Back to top steps aside while you read (scrolling down) */
+.to-top{transition:opacity .2s,translate .2s}
+header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
+/* Menu drawer dims the page behind it */
+@media (max-width:1023px){.nav-wrap.open{box-shadow:0 0 0 100vmax rgba(16,22,48,.35);clip-path:inset(0 -100vmax -100vmax -100vmax)}}
+/* Product tabs all fit on a phone */
+@media (max-width:1023px){.tabs{gap:16px}}
+@media (max-width:379px){.tab{font-size:13px}}
+/* Main controls at least 44px */
+.hero .hero-ctrl .arrow{width:44px;height:44px}
+/* Readable small text */
+.prod .d{font-size:14px}
+.cat-l,.tag-soon,.sheet-cat{font-size:12px}
+.btn-sm,.reserve{font-size:13px}
+/* Footer: two columns on phones so it is not a screen and a half */
+@media (max-width:639px){.foot{grid-template-columns:1fr 1fr}.foot .foot-brand{grid-column:1 / -1}.foot .foot-visit{grid-column:auto}}
+/* One gap after the cloud edges instead of cloud plus padding */
+@media (max-width:899px){.cloud-bottom+.sec{padding-top:8px}.how.cloud-bottom{padding-bottom:8px}.sec:has(+.band){padding-bottom:16px}}
+/* The section right after it is enough of a link on phones */
+@media (max-width:899px){.cats .head-link{display:none}}
 </style>
 </head>
 <body>
@@ -1443,6 +1482,7 @@ footer{background:#F6F1EA}
       <a class="link head-link" href="#products">See featured products</a>
     </div>
     <div class="cat-grid" id="catGrid"></div>
+    <div class="rail-bar" aria-hidden="true" data-for="catGrid"><span></span></div>
   </div>
 </section>
 
@@ -1519,6 +1559,7 @@ footer{background:#F6F1EA}
       <p>Try the range in person and get advice from our team.</p>
     </div>
     <div class="branch-grid" id="branchGrid"></div>
+    <div class="rail-bar" aria-hidden="true" data-for="branchGrid"><span></span></div>
   </div>
 </section>
 
@@ -1798,8 +1839,8 @@ document.addEventListener('click', function(e){
 /* ---------- Shop by age ---------- */
 var ages = [
   {t:'0–6 months', n:'0–6', u:'months', k:'Newborn', bg:'var(--pink)', ink:'#C92835', s:'newborn', recs:[['Newborn strollers','trio'],['Infant car seats','kory'],['Bedside cribs','next2me'],['Bottles & soothers','bottle']]},
-  {t:'6–12 months', n:'6–12', u:'months', k:'Baby', bg:'var(--mint)', ink:'#1A7F4B', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
-  {t:'1–3 years', n:'1–3', u:'years', k:'Toddler', bg:'var(--peach)', ink:'#B4541A', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
+  {t:'6–12 months', n:'6–12', u:'months', k:'Baby', bg:'var(--mint)', ink:'#146A3E', s:'feeding', recs:[['High chairs','polly'],['Weaning & feeding','sterilizer'],['Activity toys','playbar'],['Convertible car seats','seat105']]},
+  {t:'1–3 years', n:'1–3', u:'years', k:'Toddler', bg:'var(--peach)', ink:'#9A4512', s:'toys', recs:[['Lightweight strollers','goody'],['Learning toys','playbar'],['Bath & care','bath'],['Toddler car seats','seat105']]},
   {t:'3 years +', n:'3+', u:'years', k:'Child', bg:'var(--lilac)', ink:'#5B3FB0', s:'travel', recs:[['Car seats to 105 cm','seat105'],['Learning toys','playbar'],['Everyday strollers','goody'],['Bath & care','bath']]}
 ];
 var ageGrid = document.getElementById('ageGrid'), ageRecs = document.getElementById('ageRecs');
@@ -1975,7 +2016,7 @@ function railBars(){
     bar.style.setProperty('--p', (Math.abs(rail.scrollLeft) / max).toFixed(3));
   });
 }
-document.querySelectorAll('.rail').forEach(function(r){
+document.querySelectorAll('.rail-bar').forEach(function(bar){ var r = document.getElementById(bar.getAttribute('data-for')); if (!r) return;
   var t = false;
   r.addEventListener('scroll', function(){ if (!t){ t = true; requestAnimationFrame(function(){ t = false; railBars(); }); } }, {passive:true});
 });
@@ -1999,7 +2040,9 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- WhatsApp and "coming soon" links ---------- */
 var toast = document.getElementById('toast'), toastTimer;
-function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3000); }
+/* Menu: a tap outside the open drawer closes it */
+document.addEventListener('click', function(e){ if (navWrap.classList.contains('open') && !navWrap.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
+function showToast(msg){ var host = sheet.open ? sheet : document.body; if (toast.parentNode !== host) host.appendChild(toast); toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3000); }
 document.addEventListener('click', function(e){
   var el = e.target.closest('[data-wa],[data-soon]'); if (!el) return;
   e.preventDefault();
