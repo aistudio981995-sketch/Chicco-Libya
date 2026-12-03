@@ -739,6 +739,8 @@ footer{background:var(--soft);color:var(--text);--focus:var(--ink);border-top:1p
 .dots button[aria-current="true"] .pill{background:#fff}
 @media (min-width:1024px){
   .hero{background:var(--brand-dark)}
+.hero-ctrl,.hero .hero-ctrl{bottom:60px}
+@media (max-width:1023px){.slide-text,.slide .slide-text{padding-bottom:96px}}
   .slide{display:flex;grid-template-columns:none;min-height:clamp(600px,calc(100svh - 150px),900px)}
   .slide-bg{position:absolute;inset:0;grid-column:auto;min-height:0}
   .slide-bg::after,[dir=rtl] .slide-bg::after{background:linear-gradient(to right,rgba(20,32,74,.88) 0%,rgba(20,32,74,.55) 40%,rgba(20,32,74,0) 72%)}
@@ -1013,6 +1015,169 @@ header.is-up{translate:0 -100%}
 .pick label small{display:block;margin:2px 0 0;font-size:12px}
 .pick input{margin-top:1px;width:18px;height:18px}
 .facts{margin-top:18px}
+
+/* =====================================================================
+   Bubbly layer (round 7, 2026-12-03)
+   Mohamed asked to bring back the friendlier look of the 1 December
+   version: rounded shapes, cloud edges, small doodles, pastel product
+   cards, tinted icon tiles and playful motion, on top of the current
+   structure, Chicco colours and page flow.
+   ===================================================================== */
+:root{
+  --cream:#FFFBF6; --sky-tint:#E8F6FB; --peach:#FFE4D1; --mint:#D9F2E5; --lilac:#ECE6FA; --pink:#FDE3E6; --butter:#FFF3CF; --sun:#FFC94D;
+  --wa:#1A7F4B; --wa-dark:#14663C;
+  --r-card:24px; --r-tile:18px; --r-input:999px; --r-tag:999px; --r-sheet:24px;
+}
+body{background:var(--cream)}
+.sec-head h2,.h2,.display,.story h3{text-transform:none;letter-spacing:-.01em}
+.sec-head h2::after,.intro h1::after,.band h2::after{border-radius:4px;height:5px}
+
+/* Shapes: soft and rounded */
+.btn,.btn-sm,.join .btn,.hero-link{border-radius:999px}
+.btn{padding:0 28px}
+.search,.head-search .search{border-radius:999px;overflow:hidden}
+.media{border-radius:var(--r-tile);overflow:hidden}
+.prod,.guide,.branch,.steps li,.sup,.age-recs,.trust{border-radius:var(--r-card)}
+.cat{border-radius:var(--r-card)}
+.cat .cat-name{border-top:0;background:transparent}
+.tag,.ph-tag{border-radius:999px}
+.sheet{border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+@media (min-width:900px){.sheet{border-radius:var(--r-sheet)}}
+.sheet-media{border-radius:var(--r-tile)}
+.pick label{border-radius:16px}
+.to-top{border-radius:50%}
+#toast{border-radius:999px}
+.tab-ink{border-radius:3px}
+.dots .pill,.dots button[aria-current="true"] .pill{border-radius:3px}
+.hero-ctrl .arrow,.hero-ctrl .pause{border-radius:50%}
+
+/* Hero: room between the menu bar and the text */
+.slide>.wrap{padding-top:clamp(56px,9vh,104px)}
+@media (min-width:1024px){.slide>.wrap{padding-bottom:72px}.slide-text,.slide .slide-text{padding-bottom:0}}
+.slide-text .label{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 14px 6px 12px;border-radius:999px;font-size:12px}
+@media (min-width:1024px){.slide-text .label{font-size:13px}}
+.slide-text .label::before{width:8px;height:8px;border-radius:50%}
+.hero{background:var(--brand-dark)}
+
+/* Cloud edges that drift slowly (from the 1 December version) */
+.cloud-top,.cloud-bottom{position:relative;overflow-x:clip}
+.cloud-bottom::after,.cloud-top::before{content:"";position:absolute;inset-inline-start:-240px;inset-inline-end:0;height:46px;background-repeat:repeat-x;background-size:240px 46px;pointer-events:none;z-index:3}
+.cloud-bottom::after{bottom:-1px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46'%3E%3Cpath fill='%23FFFBF6' d='M0 46V30c10-14 30-18 44-8 6-16 30-22 44-10 10-14 34-12 42 2 12-12 34-10 42 4 10-10 30-10 40 0 8-6 20-8 28-2V46z'/%3E%3C/svg%3E")}
+.cloud-top::before{top:-45px}
+.how.cloud-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46'%3E%3Cpath fill='%23E8F6FB' d='M0 46V30c10-14 30-18 44-8 6-16 30-22 44-10 10-14 34-12 42 2 12-12 34-10 42 4 10-10 30-10 40 0 8-6 20-8 28-2V46z'/%3E%3C/svg%3E")}
+.band.cloud-top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 46'%3E%3Cpath fill='%23263B83' d='M0 46V30c10-14 30-18 44-8 6-16 30-22 44-10 10-14 34-12 42 2 12-12 34-10 42 4 10-10 30-10 40 0 8-6 20-8 28-2V46z'/%3E%3C/svg%3E")}
+.how{background:var(--sky-tint);overflow:clip visible}
+.how,.band{margin-top:46px}
+.how.cloud-bottom{margin-bottom:0}
+.hero.cloud-bottom::after{z-index:4}
+@keyframes cloudDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(240px,0,0)}}
+[dir=rtl] .cloud-bottom::after,[dir=rtl] .cloud-top::before{animation-direction:reverse}
+.motion .cloud-bottom::after{animation:cloudDrift 14s linear infinite}
+.motion .cloud-top::before{animation:cloudDrift 18s linear infinite reverse}
+footer{border-top:0}
+
+/* Doodles: small hand-drawn shapes that float, hidden on small phones */
+.how .wrap,.band .wrap{position:relative;z-index:1}
+.doodles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.doodle{position:absolute}
+.d-sun{top:28px;inset-inline-start:6%}
+.d-cloud{top:64px;inset-inline-end:8%}
+.d-star{bottom:56px;inset-inline-start:12%}
+.d-chat{top:48px;inset-inline-start:8%}
+.d-heart{bottom:64px;inset-inline-start:16%}
+.d-gift{top:56px;inset-inline-end:10%}
+.d-spark{bottom:72px;inset-inline-end:18%}
+@media (max-width:639px){.d-star,.d-heart,.d-spark{display:none}.d-sun{top:12px;inset-inline-start:4%;width:40px}.d-cloud{top:20px;width:44px}.d-chat,.d-gift{top:14px;width:32px}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:-22px 0}}
+@keyframes turn{to{rotate:360deg}}
+@keyframes twinkle{0%,100%{scale:1;opacity:.8}50%{scale:.7;opacity:.4}}
+.motion .d-sun{animation:turn 24s linear infinite}
+.motion .d-cloud{animation:drift 9s ease-in-out infinite}
+.motion .d-star,.motion .d-spark{animation:twinkle 3.2s ease-in-out infinite}
+.motion .d-chat,.motion .d-gift{animation:floaty 6s ease-in-out infinite}
+.motion .d-heart{animation:floaty 5s ease-in-out infinite .8s}
+
+/* Product cards: pastel picture pads, price line, green WhatsApp button */
+.prod{background:#fff;border:1.5px solid #ECE6DD;padding:10px 10px 16px}
+.prod .media{background:var(--lilac);border-radius:var(--r-tile);aspect-ratio:1/1}
+.prod-grid .prod:nth-child(6n+2) .media{background:var(--pink)}
+.prod-grid .prod:nth-child(6n+3) .media{background:var(--sky-tint)}
+.prod-grid .prod:nth-child(6n+4) .media{background:var(--butter)}
+.prod-grid .prod:nth-child(6n+5) .media{background:var(--mint)}
+.prod-grid .prod:nth-child(6n) .media{background:var(--peach)}
+.prod .media .ph{object-fit:contain;mix-blend-mode:multiply;padding:8%;transition:scale .5s var(--ease),rotate .5s var(--ease)}
+.prod .cat-l,.prod h3,.prod .d,.prod .price{margin-inline:8px}
+.prod .price{display:block;margin-top:6px;margin-bottom:10px;font-size:15px;font-weight:700;color:var(--brand)}
+.prod .d{margin-bottom:0}
+.prod .reserve{margin-inline:8px;border-radius:999px;background:var(--wa);min-height:44px}
+.prod .reserve .i{color:#fff}
+.prod .reserve:hover{background:var(--wa-dark)}
+@media (hover:hover){.prod:hover .media .ph{scale:1.08;rotate:-2deg}.prod:hover{box-shadow:0 14px 30px rgba(30,37,71,.1)}}
+
+/* Category tiles: rounder, the cut-out bobs on hover */
+.cat .media{background:transparent;border-radius:0}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (hover:hover){.motion .cat:hover .media .ph{animation:bob 1.2s ease-in-out infinite}}
+.cat:nth-child(6n+4){background:var(--lilac)}
+.cat:nth-child(6n+5){background:var(--butter)}
+
+/* Icon tiles: tinted rounded squares behind the line icons */
+.steps .n{border-radius:16px;background:var(--brand)}
+.steps li:nth-child(2) .n{background:var(--brand-red)}
+.steps li:nth-child(3) .n{background:var(--wa)}
+.sup-list{border-top:0;display:grid;gap:12px}
+@media (min-width:900px){.sup-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.sup{background:#fff;border:1.5px solid #ECE6DD;padding:20px;flex-wrap:wrap;align-items:flex-start;height:100%}
+.sup>.i:first-child{width:52px;height:52px;padding:13px;border-radius:16px;background:var(--pink);color:var(--brand-red);flex:none;transition:rotate .3s,scale .3s}
+.sup-list li:nth-child(2) .sup>.i:first-child{background:var(--sky-tint);color:var(--brand)}
+.sup-list li:nth-child(3) .sup>.i:first-child{background:var(--butter);color:#B7791F}
+.sup-list li:nth-child(4) .sup>.i:first-child{background:var(--mint);color:var(--wa)}
+.sup>div{flex:1 1 140px}
+@media (min-width:900px){.sup{flex-direction:column}.sup .chev{display:none}}
+@media (hover:hover){.sup:hover>.i:first-child,.steps li:hover .n{rotate:-8deg;scale:1.08}.sup{transition:translate .3s var(--ease),box-shadow .3s}.sup:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(30,37,71,.08)}}
+.facts .i,.hero-note .i{color:var(--wa)}
+.branch .tel .i{color:var(--brand-red)}
+
+/* Shop by age: rounded photos, a red 'see what fits' cue */
+.age-card .media{border-radius:20px;outline-offset:4px;outline-width:3px}
+.age-card[aria-pressed="true"] .media{outline-color:var(--brand)}
+.age-card[aria-pressed="true"] .t{box-shadow:none;color:var(--brand)}
+.age-card .t::after{content:"See what fits \2192";display:block;font-size:12px;font-weight:700;color:var(--red);margin-top:2px}
+.age-recs{background:var(--pink)}
+.rec .media{border-radius:12px}
+
+/* Car seat chapter: one rounded card */
+.story{border-radius:var(--r-card);overflow:hidden}
+.story .media{border-radius:0}
+@media (max-width:899px){.story-panel{margin-inline:0}.advice .wrap{padding-inline:var(--gutter)}}
+
+/* Steps on white rounded cards with a pop-in */
+.steps li{border:0;box-shadow:0 1px 0 rgba(30,37,71,.04)}
+.motion .steps li{opacity:0;translate:0 14px;scale:.94;transition:opacity .6s var(--ease),translate .6s var(--ease),scale .6s var(--ease)}
+.motion .how.seen .steps li{opacity:1;translate:0 0;scale:1}
+.motion .how.seen .steps li:nth-child(2){transition-delay:.12s}
+.motion .how.seen .steps li:nth-child(3){transition-delay:.24s}
+
+/* Cards pop in rather than only fading */
+.motion .rv{scale:.96}
+.motion .rv.in{scale:1}
+.motion .rv{transition:opacity .7s var(--ease),translate .7s var(--ease),scale .7s var(--ease)}
+
+/* Offers band keeps its blue with drifting doodles */
+.band{overflow:clip visible}
+.band .doodles{overflow:hidden}
+
+/* Footer: light cream with rounded logo plate kept off */
+footer{background:#F6F1EA}
+
+
+.ages,.branches,.cats,.products,.guides,.support,.advice{background:transparent}
+@media (max-width:639px){.doodles{display:none}}
+@media (min-width:1024px){.slide>.wrap{padding-bottom:128px}}
+@media (prefers-reduced-motion:reduce){
+  .cloud-bottom::after,.cloud-top::before,.doodle{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -1086,7 +1251,7 @@ header.is-up{translate:0 -100%}
 <main id="top">
 
 <!-- HERO -->
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Highlights">
+<section class="hero cloud-bottom" id="hero" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides" id="slides">
     <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 2">
       <div class="slide-bg"><img src="https://cdn.artsana.com/assets/chicco/images/04087097310000_000_00_08709743125102301_1280x1280.jpg" alt="Parents out for a walk with the Chicco Seety 2 stroller" width="1280" height="1280" fetchpriority="high" decoding="async" onerror="heroFail(this)"></div>
@@ -1149,7 +1314,12 @@ header.is-up{translate:0 -100%}
 </section>
 
 <!-- HOW IT WORKS: the official home, and how reserving works -->
-<section class="sec intro how" id="how">
+<section class="sec intro how cloud-top cloud-bottom" id="how">
+  <div class="doodles" aria-hidden="true">
+    <svg class="doodle d-sun" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="12" fill="none" stroke="#FFC94D" stroke-width="4"/><g stroke="#FFC94D" stroke-width="4" stroke-linecap="round"><path d="M30 4v8M30 48v8M4 30h8M48 30h8"/></g></svg>
+    <svg class="doodle d-cloud" width="64" height="44" viewBox="0 0 56 44"><path d="M14 40a10 10 0 0 1 0-20 14 14 0 0 1 26-4 11 11 0 0 1 4 24z" fill="#7FCDE6"/></svg>
+    <svg class="doodle d-star" width="34" height="34" viewBox="0 0 34 34"><path d="M17 2l3.6 10.4L31 17l-10.4 3.6L17 31l-3.6-10.4L3 17l10.4-4.6z" fill="#E33340" opacity=".8"/></svg>
+  </div>
   <div class="wrap">
     <div>
       <span class="label">Italian baby care since 1958</span>
@@ -1237,7 +1407,13 @@ header.is-up{translate:0 -100%}
 </section>
 
 <!-- WHATSAPP OFFERS -->
-<section class="sec band">
+<section class="sec band cloud-top">
+  <div class="doodles" aria-hidden="true">
+    <svg class="doodle d-chat" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z"/></svg>
+    <svg class="doodle d-heart" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    <svg class="doodle d-gift" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg>
+    <svg class="doodle d-spark" width="30" height="30" viewBox="0 0 34 34"><path d="M17 2l3.6 10.4L31 17l-10.4 3.6L17 31l-3.6-10.4L3 17l10.4-4.6z" fill="#7FCDE6" opacity=".6"/></svg>
+  </div>
   <div class="wrap">
     <div>
       <span class="label">WhatsApp offers list</span>
@@ -1544,7 +1720,7 @@ document.getElementById('filterClear').addEventListener('click', function(){ mor
 function renderProducts(list){
   prodGrid.innerHTML = list.map(function(p){
     return '<article class="prod"><div class="media">'+pic(p.id, 'Chicco '+p.n)+'</div>'+
-      '<span class="cat-l">'+esc(p.c)+'</span><h3><button type="button" data-quick="'+p.id+'">'+esc(p.n)+'</button></h3><p class="d">'+esc(p.d)+'</p>'+
+      '<span class="cat-l">'+esc(p.c)+'</span><h3><button type="button" data-quick="'+p.id+'">'+esc(p.n)+'</button></h3><p class="d">'+esc(p.d)+'</p><span class="price">Ask for price</span>'+
       '<a class="reserve" href="#" data-wa="Hello, I\'d like to reserve the Chicco '+esc(p.n)+'. What is the price and is it available?" aria-label="Reserve the '+esc(p.n)+' on WhatsApp">'+icon('wa')+'Reserve</a></article>';
   }).join('');
   prodGrid.scrollLeft = 0;
@@ -1696,6 +1872,14 @@ document.addEventListener('click', function(e){
     entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold: 0.1, rootMargin: '0px 0px -5% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+
+/* Steps pop in once the how-it-works band is in view */
+(function(){
+  var how = document.getElementById('how');
+  if (!how || !('IntersectionObserver' in window)) { if (how) how.classList.add('seen'); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ how.classList.add('seen'); io.disconnect(); } }); }, {threshold:0.2});
+  io.observe(how);
 })();
 
 /* ---------- Header line once the page scrolls ---------- */
