@@ -1267,7 +1267,7 @@ footer{background:#F6F1EA}
   .how .wrap.how-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .how .how-copy{display:contents}
   .how .track{order:1;margin-top:28px}
-  .how .how-copy .how-cta{order:2;align-self:flex-start;margin:24px 0 24px}
+  .how .how-copy .how-cta{order:2;align-self:flex-start;margin:24px 0 0}
 }
 .how .how-copy h1{margin:10px 0 0;max-width:16ch}
 .how .how-copy h1::after{margin-inline:0 auto}
@@ -1339,9 +1339,20 @@ header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
 /* Footer: two columns on phones so it is not a screen and a half */
 @media (max-width:639px){.foot{grid-template-columns:1fr 1fr}.foot .foot-brand{grid-column:1 / -1}.foot .foot-visit{grid-column:auto}}
 /* One gap after the cloud edges instead of cloud plus padding */
-@media (max-width:899px){.cloud-bottom+.sec{padding-top:8px}.how.cloud-bottom{padding-bottom:8px}.sec:has(+.band){padding-bottom:16px}}
+@media (max-width:899px){.cloud-bottom+.sec{padding-top:8px}.how.cloud-bottom{padding-bottom:76px}.sec:has(+.band){padding-bottom:16px}}
 /* The section right after it is enough of a link on phones */
 @media (max-width:899px){.cats .head-link{display:none}}
+
+/* Round 11: the chosen age card lifts and gets a tick, no dark frame */
+.age-card,.age-card[aria-pressed="true"]{outline:0}
+.age-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.age-card .media{position:relative}
+.age-card .media::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:var(--age-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 0 0 3px #fff;opacity:0;scale:.4;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1)}
+.age-card[aria-pressed="true"] .media::after{opacity:1;scale:1}
+.age-card[aria-pressed="true"]{translate:0 -6px;box-shadow:0 18px 34px -14px rgba(30,37,71,.35)}
+.how .how-cta{position:relative;z-index:4}
+@media (max-width:1023px){.age-row{padding-block:14px 30px;margin-block:-10px -26px}}
+@media (max-width:1023px){footer .foot-bottom{padding-bottom:84px}}
 </style>
 </head>
 <body>
