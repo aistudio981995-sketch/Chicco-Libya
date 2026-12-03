@@ -1074,7 +1074,7 @@ body{background:var(--cream)}
 .how.cloud-bottom{margin-bottom:0}
 .hero.cloud-bottom::after{z-index:4}
 @keyframes cloudDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(240px,0,0)}}
-[dir=rtl] .cloud-bottom::after,[dir=rtl] .cloud-top::before{animation-direction:reverse}
+
 .motion .cloud-bottom::after{animation:cloudDrift 14s linear infinite}
 .motion .cloud-top::before{animation:cloudDrift 18s linear infinite reverse}
 footer{border-top:0}
@@ -1364,6 +1364,18 @@ header.is-up ~ .to-top{opacity:0;translate:0 12px;pointer-events:none}
 @media (min-width:1024px){.logo .loc{margin-inline-start:14px;padding-inline-start:14px;font-size:16px;gap:2px}.logo .loc [lang=ar]{font-size:16px}}
 .lang{font-family:var(--font),Almarai,sans-serif}
 @media (min-width:1024px) and (max-width:1279px){.head{gap:20px}.nav{gap:16px}.nav a{font-size:14px}.head-search{min-width:0;flex:1 1 180px}.head-search .search,.head-search input{min-width:0;width:100%}}
+
+/* Round 13: motion that holds up right to left (Arabic page) */
+/* Cloud edges: the strip overhangs the start side, so in RTL it drifts the other way; reversing the LTR drift opened a gap at the left edge */
+@keyframes cloudDriftRtl{from{transform:translate3d(0,0,0)}to{transform:translate3d(-240px,0,0)}}
+[dir=rtl].motion .cloud-bottom::after{animation:cloudDriftRtl 14s linear infinite}
+[dir=rtl].motion .cloud-top::before{animation:cloudDriftRtl 18s linear infinite reverse}
+/* Hero titles: no clip during the rise-in, so text shadows and Arabic marks are never cut */
+.motion .slide.in .slide-text h2,.motion .slide .slide-text h2{clip-path:none}
+/* Story photo opens from the reading side */
+[dir=rtl].motion .story.rv .media{clip-path:inset(0 100% 0 0)}
+[dir=rtl].motion .story.flip.rv .media{clip-path:inset(0 0 0 100%)}
+[dir=rtl].motion .story.rv.in .media{clip-path:inset(0 0 0 0)}
 
 /* =====================================================================
    Arabic layer (ar.html only, written by tools/build-ar.py)
